@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F6F1">
+<title>How to use Hishab Nikash – step-by-step guide</title>
+<meta name="description" content="Step-by-step guide to the Hishab Nikash Android app: sign in, add accounts or import a spreadsheet, record entries with quick text, check balances, count cash, read reports and back up to Google Drive.">
+<meta property="og:title" content="How to use Hishab Nikash">
+<meta property="og:image" content="https://towfiq-ul.github.io/hishab-nikash/assets/og-image.png">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .gtoc { position:sticky; top:72px; z-index:50; background:rgba(248,246,241,.92); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+          border-block:1px solid var(--line); }
+  .gtoc ol { list-style:none; margin:0 auto; padding:12px 24px; max-width:1180px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
+  .gtoc ol::-webkit-scrollbar { display:none; }
+  .gtoc a { display:inline-flex; align-items:center; gap:10px; white-space:nowrap; min-height:44px; padding:6px 16px 6px 6px; border-radius:999px;
+            border:1px solid transparent; color:var(--muted); text-decoration:none; font-weight:500; font-size:.92rem; transition:color .2s, background-color .2s, border-color .2s; }
+  .gtoc a b { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; border:1px solid var(--line-2); background:var(--card);
+              color:var(--emerald); font:500 .9rem var(--f-display); transition:background-color .2s, color .2s, border-color .2s; }
+  .gtoc a:hover { color:var(--ink); background:var(--card); border-color:var(--line); }
+  .gtoc a[aria-current] { color:var(--ink); background:var(--card); border-color:var(--line); box-shadow:var(--shadow-sm); }
+  .gtoc a[aria-current] b { background:var(--onyx); color:#fff; border-color:var(--onyx); }
+  .guide { padding:24px 0 96px; }
+  .gstep { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:center; padding:80px 0; border-bottom:1px solid var(--line); scroll-margin-top:150px; }
+  .gstep:nth-of-type(even) .gtext { order:2; }
+  .gnum { display:inline-flex; align-items:center; gap:10px; font:600 .74rem var(--f-body); letter-spacing:.16em; text-transform:uppercase; color:var(--emerald); margin-bottom:16px; }
+  .gnum::before { content:""; width:22px; height:1px; background:var(--gold); }
+  .gtext h2 { font-size:clamp(1.8rem,3.2vw,2.5rem); }
+  .gtext .lede { margin-top:14px; }
+  .gsteps { margin:28px 0 0; padding:0; list-style:none; counter-reset:g; display:grid; }
+  .gsteps li { counter-increment:g; position:relative; padding:14px 0 14px 46px; color:var(--body); border-top:1px solid var(--line); }
+  .gsteps li::before { content:counter(g); position:absolute; left:0; top:13px; width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+                       border:1px solid var(--line-2); background:var(--card); color:var(--emerald); font:500 .9rem var(--f-display); }
+  .gsteps strong { color:var(--ink); }
+  .gsteps code, .tip code { font:500 .86em ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--paper-2); border:1px solid var(--line); padding:1px 6px; border-radius:6px; color:var(--ink); }
+  .tip { display:flex; gap:14px; margin-top:20px; padding:16px 18px; border-radius:var(--r-sm); border:1px solid var(--line); border-left:3px solid var(--emerald);
+         background:var(--card); color:var(--body); box-shadow:var(--shadow-sm); }
+  .tip .ico { color:var(--emerald); margin-top:2px; width:20px; height:20px; }
+  .gshots { display:grid; gap:24px; justify-items:center; }
+  .gshots.n2 { grid-template-columns:1fr 1fr; }
+  .shot { margin:0; width:100%; max-width:280px; }
+  .shot a { display:block; border-radius:34px; padding:7px; background:#0B1311; box-shadow:var(--shadow-lg); cursor:zoom-in; transition:transform .25s var(--ease); }
+  @media (hover:hover) { .shot a:hover { transform:translateY(-4px); } }
+  .shot img { width:100%; height:auto; aspect-ratio:9/20; border-radius:28px; background:var(--paper); }
+  .shot figcaption { text-align:center; margin-top:16px; color:var(--muted); font-weight:500; font-size:.92rem; }
+  .nopic { padding:32px; display:grid; gap:14px; align-content:start; width:100%; border-radius:var(--r-lg); }
+  .nopic h3 { font:500 1.25rem var(--f-display); }
+  .nopic h3 + ul { margin-bottom:10px; }
+  .nopic ul { margin:0; padding-left:20px; display:grid; gap:8px; color:var(--body); }
+  .nopic li::marker { color:var(--gold); }
+  @media (max-width:960px) { .gstep { grid-template-columns:1fr; gap:40px; padding:56px 0; } .gstep:nth-of-type(even) .gtext { order:0; } }
+  @media (max-width:520px) { .gshots.n2 { gap:14px; } .shot a { border-radius:22px; padding:5px; } .shot img { border-radius:18px; } }
+  .gcta { margin-top:72px; padding:56px; display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center; border-radius:var(--r-lg);
+          background:var(--onyx); color:#fff; border:0; box-shadow:var(--shadow-lg); }
+  .gcta h2 { color:#fff; }
+  .gcta .lede { color:var(--onyx-muted); }
+  .gcta .lede a { color:var(--growth); }
+  .gcta .soon { margin-top:24px; background:rgba(255,255,255,.06); }
+  .gcta .mark { width:150px; height:150px; border-radius:34px; }
+  @media (max-width:700px) { .gcta { grid-template-columns:1fr; text-align:center; padding:40px 24px; } .gcta .mark { margin:0 auto; order:-1; width:110px; height:110px; border-radius:26px; } }
+  /* Lightbox */
+  .lb { position:fixed; inset:0; z-index:3000; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(8,14,12,.92);
+        -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  .lb.open { display:flex; }
+  .lb img { max-height:92vh; width:auto; border-radius:22px; }
+  .lb button { position:absolute; top:16px; right:16px; width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.3);
+               background:rgba(255,255,255,.1); color:#fff; display:grid; place-items:center; cursor:pointer; }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="38" height="38">Hishab Nikash</a>
+    <nav id="nav" aria-label="Main">
+      <a href="../#features">Features</a>
+      <a href="../#demo">Try it</a>
+      <a href="../#screens">Screens</a>
+      <a href="./" aria-current="page">How to use</a>
+      <a href="../#faq">FAQ</a>
+      <a class="btn btn-main" href="../#download">Get the app</a>
+    </nav>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      <svg class="ico x" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <a class="crumb" href="../"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg>Home</a>
+    <h1>How to use <em>Hishab Nikash</em></h1>
+    <p class="lede">From the first sign-in to a balance check, step by step. The screenshots use invented demo data.</p>
+    <p class="meta"><span>8 steps</span><span>About 10 minutes</span><span>Android 8.0 or newer</span></p>
+  </div>
+
+  <nav class="gtoc" aria-label="Steps">
+    <ol>
+      <li><a href="#start"><b>1</b>Sign in</a></li>
+      <li><a href="#accounts"><b>2</b>Accounts</a></li>
+      <li><a href="#import"><b>3</b>Import</a></li>
+      <li><a href="#entry"><b>4</b>Add entries</a></li>
+      <li><a href="#home"><b>5</b>Home &amp; ledger</a></li>
+      <li><a href="#check"><b>6</b>Balance check</a></li>
+      <li><a href="#wealth"><b>7</b>Wealth &amp; reports</a></li>
+      <li><a href="#backup"><b>8</b>Backup &amp; safety</a></li>
+    </ol>
+  </nav>
+
+  <div class="wrap guide">
+    <section class="gstep rv" id="start">
+      <div class="gtext">
+        <span class="gnum">Step 1</span>
+        <h2>Sign in with Google</h2>
+        <p class="lede">There is no password to make up. Your Google account says who you are and gives the app a private folder in your Drive for backups.</p>
+        <ol class="gsteps">
+          <li>Open the app and tap <strong>Sign in with Google</strong>, then pick your account.</li>
+          <li>You go straight to <strong>Home</strong>. Your profile photo in the corner opens <strong>Profile &amp; data</strong>.</li>
+          <li>When Home asks, tap <strong>Connect Google Drive</strong> so the app can back up your data. You can do this later too.</li>
+        </ol>
+        <p class="tip"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Already used the app on another phone? On a new phone, Home offers <strong>Restore from Google Drive</strong> right away.</span></p>
+      </div>
+      <div class="gshots"><figure class="shot"><a href="../assets/screenshots/01-sign-in.webp" class="zoom" aria-label="Open full size: Sign in with Google screen"><img src="../assets/screenshots/01-sign-in.webp" alt="Sign in with Google screen" width="540" height="1200" loading="lazy"></a><figcaption>Sign in with Google</figcaption></figure></div>
+    </section>
+
+    <section class="gstep rv" id="accounts">
+      <div class="gtext">
+        <span class="gnum">Step 2</span>
+        <h2>Add your accounts</h2>
+        <p class="lede">An account is any place you keep money. A <strong>Cash</strong> account at ৳0.00 is made for you.</p>
+        <ol class="gsteps">
+          <li>On first run, Home asks for <strong>one money source</strong>: pick its type, give it a name and type how much is in it today.</li>
+          <li>Add the rest from <strong>More › Accounts › Add account</strong>. Types: Cash, Bank, Mobile wallet (bKash, Nagad), Savings / DPS, Foreign currency and Investment.</li>
+          <li>For dollars, choose <strong>$ US dollar</strong>. The form shows what it's worth in taka at your rate.</li>
+          <li>Closed an account? <strong>Archive</strong> it; its history stays.</li>
+        </ol>
+      </div>
+      <div class="gshots"><figure class="shot"><a href="../assets/screenshots/08-accounts.webp" class="zoom" aria-label="Open full size: Accounts grouped by type"><img src="../assets/screenshots/08-accounts.webp" alt="Accounts grouped by type" width="540" height="1200" loading="lazy"></a><figcaption>Accounts, grouped by type</figcaption></figure></div>
+    </section>
+
+    <section class="gstep rv" id="import">
+      <div class="gtext">
+        <span class="gnum">Step 3</span>
+        <h2>Or bring your spreadsheet</h2>
+        <p class="lede">Years of history can come in at once. Nothing is saved until you've checked it.</p>
+        <ol class="gsteps">
+          <li>Go to <strong>Profile &amp; data › Import spreadsheet</strong> and choose an <code>.xlsx</code> or <code>.csv</code> file.</li>
+          <li>The app finds the header row and guesses each column. It understands <strong>a balance column per account</strong> (one row per change) and <strong>one row per transaction</strong>, such as a bank statement. Fix any column it got wrong.</li>
+          <li>Read the <strong>review</strong>: accounts, entries, transfers it found and rows it wants you to look at. Then import.</li>
+          <li>Not right? <strong>Undo import</strong> puts back what you had.</li>
+        </ol>
+        <p class="tip"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Starting from nothing? Save the app's <strong>CSV template</strong> from the import screen, fill it in, and import it.</span></p>
+      </div>
+      <div class="gshots"><figure class="shot"><a href="../assets/screenshots/09-import-review.webp" class="zoom" aria-label="Open full size: Import review before anything is written"><img src="../assets/screenshots/09-import-review.webp" alt="Import review before anything is written" width="540" height="1200" loading="lazy"></a><figcaption>Review before it's written</figcaption></figure></div>
+    </section>
+
+    <section class="gstep rv" id="entry">
+      <div class="gtext">
+        <span class="gnum">Step 4</span>
+        <h2>Record money as it moves</h2>
+        <p class="lede">Tap the <strong>+</strong> button on any tab.</p>
+        <ol class="gsteps">
+          <li>Choose <strong>Expense</strong>, <strong>Income</strong> or <strong>Transfer</strong> (money moving between two of your accounts).</li>
+          <li>Pick the account and the date.</li>
+          <li>Add one or more <strong>items</strong>, each with what it was for, an amount and a category. One bazar trip can be one entry with many items.</li>
+          <li>Or type <strong>Quick text</strong> such as <code>bazar-1.2K, eggs-240, milk-180/-</code> and tap <strong>Fill</strong>.</li>
+          <li>Lent someone money, or paid a loan back? Set the item's person and role (gift, lent, borrowed, repaid), so it stays out of your spending.</li>
+        </ol>
+        <p class="tip"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Made a mistake? Tap the entry in the Ledger and choose <strong>Edit</strong> or <strong>Delete</strong>.</span></p>
+      </div>
+      <div class="gshots"><figure class="shot"><a href="../assets/screenshots/04-add-entry.webp" class="zoom" aria-label="Open full size: New entry with three items"><img src="../assets/screenshots/04-add-entry.webp" alt="New entry: an expense of 1,620 taka with three items" width="540" height="1200" loading="lazy"></a><figcaption>One entry, three items</figcaption></figure></div>
+    </section>
+
+    <section class="gstep rv" id="home">
+      <div class="gtext">
+        <span class="gnum">Step 5</span>
+        <h2>Read Home and the Ledger</h2>
+        <p class="lede">Home is your whole picture; the Ledger is every entry.</p>
+        <ol class="gsteps">
+          <li><strong>Total worth</strong> = liquid + savings &amp; foreign + invested + what you lent − what you owe.</li>
+          <li><strong>This month</strong> shows what came in, what was spent and what you kept. Transfers and loans are left out.</li>
+          <li>The <strong>Ledger</strong> groups entries by day with day totals. Search, or filter by this month, spending, income or transfers.</li>
+        </ol>
+      </div>
+      <div class="gshots n2"><figure class="shot"><a href="../assets/screenshots/02-home.webp" class="zoom" aria-label="Open full size: Home"><img src="../assets/screenshots/02-home.webp" alt="Home with total worth and this month" width="540" height="1200" loading="lazy"></a><figcaption>Home</figcaption></figure><figure class="shot"><a href="../assets/screenshots/03-ledger.webp" class="zoom" aria-label="Open full size: Ledger grouped by day"><img src="../assets/screenshots/03-ledger.webp" alt="Ledger grouped by day" width="540" height="1200" loading="lazy"></a><figcaption>Ledger</figcaption></figure></div>
+    </section>
+
+    <section class="gstep rv" id="check">
+      <div class="gtext">
+        <span class="gnum">Step 6</span>
+        <h2>Check balances and count cash</h2>
+        <p class="lede">Now and then, make the app match real life. It's how you find the money you forgot to write down.</p>
+        <ol class="gsteps">
+          <li><strong>More › Count cash</strong>: type how many of each note and coin you have, ৳1000 down to ৳1. The total becomes your cash balance.</li>
+          <li><strong>More › Balance check</strong>: type what each account really shows (your bank app, bKash, passbook) next to what the app expects.</li>
+          <li>Any gap is saved as an <strong>unexplained difference</strong>. Your balance is right again, and you can turn the gap into a real entry once you remember what it was.</li>
+        </ol>
+      </div>
+      <div class="gshots n2"><figure class="shot"><a href="../assets/screenshots/12-cash-counter.webp" class="zoom" aria-label="Open full size: Cash counter"><img src="../assets/screenshots/12-cash-counter.webp" alt="Cash counter, note by note" width="540" height="1200" loading="lazy"></a><figcaption>Count cash</figcaption></figure><figure class="shot"><a href="../assets/screenshots/11-balance-check.webp" class="zoom" aria-label="Open full size: Balance check"><img src="../assets/screenshots/11-balance-check.webp" alt="Balance check: expected and actual per account" width="540" height="1200" loading="lazy"></a><figcaption>Balance check</figcaption></figure></div>
+    </section>
+
+    <section class="gstep rv" id="wealth">
+      <div class="gtext">
+        <span class="gnum">Step 7</span>
+        <h2>Investments, loans and reports</h2>
+        <p class="lede">The bigger picture lives in the <strong>Invest</strong> and <strong>Reports</strong> tabs and the <strong>More</strong> menu.</p>
+        <ol class="gsteps">
+          <li><strong>Invest</strong>: running investments and their mix. For iFarmer batches, Home warns you when one is due; tap <strong>Receive</strong> to bring the principal back and book the profit in one step.</li>
+          <li><strong>More › Loans &amp; lends</strong>: who owes you and whom you owe, with a page for each person.</li>
+          <li><strong>More › Assets</strong>: flats, vehicles and land, with cost, rent this year and yield.</li>
+          <li><strong>Reports</strong>: in and out for each month of the year. <strong>Income history</strong> and the <strong>Savings plan</strong> are in More.</li>
+        </ol>
+      </div>
+      <div class="gshots n2"><figure class="shot"><a href="../assets/screenshots/05-reports.webp" class="zoom" aria-label="Open full size: Monthly report"><img src="../assets/screenshots/05-reports.webp" alt="Monthly report of income and spending" width="540" height="1200" loading="lazy"></a><figcaption>Reports</figcaption></figure><figure class="shot"><a href="../assets/screenshots/07-more.webp" class="zoom" aria-label="Open full size: More menu"><img src="../assets/screenshots/07-more.webp" alt="More menu" width="540" height="1200" loading="lazy"></a><figcaption>More</figcaption></figure></div>
+    </section>
+
+    <section class="gstep rv" id="backup">
+      <div class="gtext">
+        <span class="gnum">Step 8</span>
+        <h2>Backup, export and safety</h2>
+        <p class="lede">Everything is on <strong>Profile &amp; data</strong> (tap your photo on Home).</p>
+        <ol class="gsteps">
+          <li><strong>Automatic backup</strong> saves a copy to a hidden folder in your Google Drive after changes, at most once an hour. Choose <strong>Only on Wi-Fi</strong> if you like. <strong>Back up now</strong> does it straight away.</li>
+          <li><strong>Restore</strong> lists your backups, newest first. A copy of what's on the phone is kept first, so you can undo.</li>
+          <li>Add a <strong>backup passphrase</strong> to encrypt backups. Keep it safe: without it, they can't be restored.</li>
+          <li><strong>Export</strong> saves everything to an <code>.xlsx</code> file. Turn on the <strong>monthly .xlsx copy</strong> to also keep one in a "Hishab Nikash" folder in your Drive.</li>
+          <li>Turn on <strong>App lock</strong> (fingerprint or phone PIN) and <strong>Hide amounts in the app switcher</strong>.</li>
+        </ol>
+      </div>
+      <div class="card nopic">
+        <h3>Changing phones</h3>
+        <ul>
+          <li>Back up on the old phone (Profile &amp; data › Back up now).</li>
+          <li>Install the app on the new phone and sign in with the same Google account.</li>
+          <li>Tap <strong>Restore from Google Drive</strong> on Home and pick the newest backup.</li>
+          <li>If a newer backup comes from another phone, the app asks which data to keep before it uploads anything.</li>
+        </ul>
+        <h3>Signing out</h3>
+        <ul>
+          <li>Sign out makes a last backup if needed, then removes your data from this phone.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="gcta rv">
+      <div>
+        <h2>Coming soon to Google Play</h2>
+        <p class="lede">Questions or ideas? <a href="mailto:towfiq106@gmail.com?subject=Hishab%20Nikash">Email the developer</a>.</p>
+        <span class="soon" role="img" aria-label="Coming soon on Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.2v17.6c0 .4.4.6.7.4L19 12.6c.4-.2.4-.8 0-1L4.7 2.8c-.3-.2-.7 0-.7.4z" fill="#34D399"/><path d="M4 3.2 13.6 12 4 20.8z" fill="#12A16A"/><path d="M19 11.6 15.8 9.8 13.6 12l2.2 2.2 3.2-1.8c.4-.2.4-.6 0-.8z" fill="#D4AF37"/></svg>
+          <span><small>Coming soon on</small><b>Google Play</b></span>
+        </span>
+      </div>
+      <img class="mark" src="../assets/logo.svg" alt="" width="150" height="150" loading="lazy">
+    </div>
+  </div>
+</main>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button type="button" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <img alt="">
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="38" height="38">Hishab Nikash</a>
+        <p>Every taka, in balance. A private, offline-first ledger for Android.</p>
+      </div>
+      <div>
+        <h4>The app</h4>
+        <ul><li><a href="../#features">Features</a></li><li><a href="../#demo">Try quick text</a></li><li><a href="../#screens">Screens</a></li><li><a href="../how-to-use/">How to use</a></li></ul>
+      </div>
+      <div>
+        <h4>Help &amp; legal</h4>
+        <ul><li><a href="../#faq">FAQ</a></li><li><a href="../privacy-policy/">Privacy policy</a></li><li><a href="../delete-data/">Delete your data</a></li><li><a href="mailto:towfiq106@gmail.com">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base"><span>Hishab Nikash · Android app</span><span>Google Play and Google Drive are trademarks of Google LLC.</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Step chips follow the step in view
+  var chips = [].slice.call(document.querySelectorAll('.gtoc a'));
+  var steps = chips.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 180, cur = 0;
+    steps.forEach(function (s, i) { if (s.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    chips.forEach(function (a, i) {
+      if (i === cur) { if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'step'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+
+  // Lightbox
+  var lb = document.querySelector('.lb'), lbImg = lb.querySelector('img'), close = lb.querySelector('button'), last = null;
+  function shut() { lb.classList.remove('open'); document.body.style.overflow = ''; if (last) last.focus(); }
+  document.querySelectorAll('a.zoom').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); last = a;
+      lbImg.src = a.getAttribute('href'); lbImg.alt = a.querySelector('img').alt;
+      lb.classList.add('open'); document.body.style.overflow = 'hidden'; close.focus();
+    });
+  });
+  close.addEventListener('click', shut);
+  lb.addEventListener('click', function (e) { if (e.target === lb) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) shut(); });
+})();
+</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

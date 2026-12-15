@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F6F1">
+<title>Hishab Nikash – Every taka, in balance</title>
+<meta name="description" content="Hishab Nikash is a private, offline-first Android app for all your money: cash, banks, bKash, DPS, US dollars, loans and investments, in one ledger that belongs to you.">
+<meta property="og:title" content="Hishab Nikash – Every taka, in balance">
+<meta property="og:description" content="Cash, banks, bKash, DPS, dollars, loans and investments in one private ledger on your phone, backed up to your own Google Drive.">
+<meta property="og:image" content="https://towfiq-ul.github.io/hishab-nikash/assets/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Hero */
+  .hero { padding:64px 0 96px; position:relative; }
+  .hero::before { content:""; position:absolute; inset:0 0 auto 0; height:100%; z-index:-1; pointer-events:none;
+                  background:radial-gradient(600px 420px at 78% 38%, rgba(11,122,82,.10), transparent 70%); }
+  .hero .wrap { display:grid; grid-template-columns:1.1fr .9fr; gap:64px; align-items:center; }
+  .tag { display:inline-flex; align-items:center; gap:10px; padding:6px 14px 6px 6px; border-radius:999px; background:var(--card);
+         border:1px solid var(--line); font-weight:500; font-size:.9rem; color:var(--body); margin-bottom:28px; box-shadow:var(--shadow-sm); }
+  .tag b { background:var(--emerald-soft); color:var(--emerald-2); font:600 .7rem/1 var(--f-body); letter-spacing:.1em; padding:6px 9px; border-radius:999px; }
+  .hero h1 { font-size:clamp(2.6rem,5.6vw,4.4rem); font-weight:500; }
+  .hero h1 span { display:block; font-style:italic; font-weight:400; color:var(--emerald); margin-top:6px; }
+  .hero .lede { font-size:1.16rem; margin-top:24px; }
+  .ctas { display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; margin-top:36px; }
+  .checks { display:grid; grid-template-columns:repeat(2,max-content); gap:12px 32px; list-style:none; padding:28px 0 0; margin:36px 0 0;
+            border-top:1px solid var(--line); color:var(--body); font-size:.95rem; }
+  .checks li { display:flex; align-items:center; gap:10px; }
+  .checks .ico { width:18px; height:18px; color:var(--emerald); stroke-width:2.2; padding:2px; border-radius:50%; background:var(--emerald-soft); box-sizing:content-box; }
+  @media (max-width:420px) { .checks { grid-template-columns:1fr; } }
+
+  .stage { position:relative; justify-self:center; width:min(320px,78vw); }
+  .phone { position:relative; border-radius:46px; padding:9px; background:#0B1311; box-shadow:var(--shadow-lg), inset 0 0 0 1px rgba(255,255,255,.08); }
+  .phone img { border-radius:38px; aspect-ratio:9/20; width:100%; height:auto; object-fit:cover; background:var(--paper); }
+  .float { position:absolute; padding:16px 18px; border-radius:16px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow-lg); }
+  .float.parse { left:-96px; bottom:88px; width:252px; }
+  .float.parse code { display:block; font:500 .78rem/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); background:var(--paper);
+                      border-radius:8px; padding:7px 9px; }
+  .float.parse .arrow { color:var(--muted); font-size:.74rem; font-weight:500; margin:8px 0 4px; letter-spacing:.02em; }
+  .float .row { display:flex; justify-content:space-between; gap:8px; font-size:.85rem; margin-top:5px; }
+  .float .row span:first-child { color:var(--body); }
+  .float .row span:last-child { font-weight:600; font-variant-numeric:tabular-nums; }
+  .float .row.t { border-top:1px solid var(--line); padding-top:8px; margin-top:8px; font-weight:600; }
+  .float .row.t span:last-child { color:var(--red); }
+  .float.kept { right:-52px; top:80px; display:flex; align-items:center; gap:12px; font-weight:600; font-size:.92rem; max-width:220px; }
+  .float.kept .ico { color:var(--emerald); width:38px; height:38px; padding:9px; border-radius:12px; background:var(--emerald-soft); box-sizing:border-box; }
+  .float.kept small { display:block; color:var(--muted); font-weight:400; font-size:.78rem; line-height:1.35; margin-top:2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .float.parse { animation:bob 7s ease-in-out infinite; } .float.kept { animation:bob 8s ease-in-out -3s infinite; }
+    @keyframes bob { 50% { transform:translateY(-6px); } }
+  }
+  @media (max-width:980px) {
+    .hero { padding:40px 0 80px; }
+    .hero .wrap { grid-template-columns:1fr; gap:72px; }
+    .float.parse { left:-48px; } .float.kept { right:-36px; }
+  }
+  @media (max-width:560px) {
+    .float.parse { left:-14px; width:214px; bottom:40px; padding:12px 14px; } .float.kept { right:-12px; top:28px; max-width:190px; padding:12px 14px; }
+  }
+
+  /* Facts */
+  .facts { padding:0 0 16px; }
+  .facts ul { list-style:none; margin:0; padding:36px 0; display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--line); }
+  .facts li { padding:0 24px; }
+  .facts li + li { border-left:1px solid var(--line); }
+  .facts b { display:block; font:400 2.6rem/1 var(--f-display); color:var(--ink); letter-spacing:-.02em; margin-bottom:10px; }
+  .facts span { color:var(--muted); font-size:.93rem; }
+  @media (max-width:760px) { .facts ul { grid-template-columns:1fr 1fr; gap:28px 0; } .facts li:nth-child(3) { border-left:0; } }
+
+  /* Compare */
+  .compare { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .compare > div { padding:36px; border-radius:var(--r-lg); }
+  .compare h3 { display:flex; align-items:center; gap:12px; margin-bottom:24px; font:500 1.35rem/1.2 var(--f-display); }
+  .compare h3 .ico { width:34px; height:34px; padding:7px; border-radius:50%; box-sizing:border-box; }
+  .compare ul { list-style:none; margin:0; padding:0; }
+  .compare li { display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-top:1px solid var(--line); }
+  .compare li .ico { width:18px; height:18px; margin-top:4px; }
+  .compare .bad { background:var(--paper-2); border:1px solid var(--line); }
+  .compare .bad li { color:var(--muted); }
+  .compare .bad h3 .ico { color:var(--red); background:var(--red-soft); } .compare .bad li .ico { color:var(--red); }
+  .compare .good { background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); position:relative; }
+  .compare .good::before { content:""; position:absolute; left:36px; right:36px; top:-1px; height:2px; background:var(--emerald); border-radius:2px; }
+  .compare .good li { color:var(--ink); }
+  .compare .good h3 .ico { color:var(--emerald); background:var(--emerald-soft); } .compare .good li .ico { color:var(--emerald); }
+  @media (max-width:760px) { .compare { grid-template-columns:1fr; } .compare > div { padding:28px 24px; } }
+
+  /* Features */
+  .lead-feature { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding-bottom:72px; margin-bottom:24px; border-bottom:1px solid var(--line); }
+  .lead-feature h3 { font:500 clamp(1.6rem,2.6vw,2.1rem)/1.15 var(--f-display); letter-spacing:-.01em; margin-top:4px; }
+  .lead-feature p { color:var(--muted); font-size:1.08rem; margin-top:14px; max-width:50ch; }
+  .badge { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; color:var(--emerald); background:var(--emerald-soft); margin-bottom:18px; }
+  .badge.gold { color:var(--gold-text); background:var(--gold-soft); }
+  .badge.blue { color:var(--blue); background:var(--blue-soft); }
+  .worth { padding:30px; border-radius:var(--r-lg); background:var(--onyx); color:#fff; box-shadow:var(--shadow-lg); }
+  .worth small { color:var(--onyx-muted); font-size:.86rem; }
+  .worth .big { font:400 2.6rem/1.1 var(--f-display); font-variant-numeric:tabular-nums; margin:6px 0 22px; letter-spacing:-.01em; }
+  .worth .mix { display:flex; height:10px; border-radius:10px; overflow:hidden; gap:3px; }
+  .worth .mix i:nth-child(1) { background:var(--growth); } .worth .mix i:nth-child(2) { background:#8FA8F0; } .worth .mix i:nth-child(3) { background:#D4AF37; }
+  .worth ul { list-style:none; padding:0; margin:20px 0 0; display:grid; gap:10px; font-size:.92rem; color:var(--onyx-muted); }
+  .worth li { display:flex; align-items:center; gap:10px; }
+  .worth li::before { content:""; width:10px; height:10px; border-radius:3px; background:var(--c); }
+  .worth li b { margin-left:auto; color:#fff; font-weight:500; font-variant-numeric:tabular-nums; }
+  .fgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:0 48px; }
+  .feat { padding:36px 0; border-bottom:1px solid var(--line); }
+  .feat .badge { width:42px; height:42px; border-radius:12px; margin-bottom:16px; }
+  .feat .badge .ico { width:20px; height:20px; }
+  .feat h3 { margin-bottom:8px; }
+  .feat p { color:var(--muted); font-size:.97rem; }
+  @media (max-width:980px) { .lead-feature { grid-template-columns:1fr; gap:36px; } .fgrid { grid-template-columns:1fr 1fr; gap:0 36px; } }
+  @media (max-width:620px) { .fgrid { grid-template-columns:1fr; } }
+
+  /* Quick text demo (dark band) */
+  .qt { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  .qt-box { padding:28px; border-radius:var(--r-lg); background:var(--card); color:var(--ink); box-shadow:0 40px 80px -30px rgba(0,0,0,.6); }
+  .qt-box label { display:flex; justify-content:space-between; align-items:baseline; font-weight:600; font-size:.95rem; margin-bottom:10px; }
+  .qt-box textarea { width:100%; min-height:96px; resize:vertical; padding:16px 18px; border-radius:14px; border:1px solid var(--line-2);
+                     background:var(--paper); color:var(--ink); font:500 1rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; transition:border-color .2s, box-shadow .2s; }
+  .qt-box textarea:focus { outline:none; border-color:var(--emerald); box-shadow:0 0 0 4px rgba(11,122,82,.14); background:#fff; }
+  .qt-hint { color:var(--muted); font-size:.86rem; margin-top:8px; }
+  .qt-ex { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .qt-ex span { font-size:.8rem; color:var(--muted); align-self:center; margin-right:4px; }
+  .qt-ex button { min-height:44px; padding:8px 16px; border-radius:999px; border:1px solid var(--line-2); background:var(--card); color:var(--body);
+                  font:500 .88rem var(--f-body); cursor:pointer; transition:border-color .2s, color .2s, background-color .2s; }
+  .qt-ex button:hover { border-color:var(--ink); color:var(--ink); }
+  .qt-out { margin-top:22px; border-top:1px solid var(--line); padding-top:18px; }
+  .qt-items { list-style:none; margin:0; padding:0; display:grid; }
+  .qt-items li { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 2px; }
+  .qt-items li + li { border-top:1px dashed var(--line); }
+  .qt-items b { display:block; font-weight:600; }
+  .qt-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+  .qt-tags i { font-style:normal; font-size:.74rem; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--emerald-soft); color:var(--emerald-2); }
+  .qt-tags i.none { background:var(--paper-2); color:var(--muted); }
+  .qt-tags i.mon { background:var(--blue-soft); color:var(--blue); }
+  .qt-amt { font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .no-amt .qt-amt { color:var(--muted); font-weight:400; font-size:.86rem; }
+  .qt-empty { color:var(--muted); justify-content:center !important; }
+  .qt-total { display:flex; justify-content:space-between; align-items:baseline; margin-top:10px; padding:16px 2px 0; border-top:1px solid var(--line); }
+  .qt-total span { color:var(--muted); font-size:.92rem; }
+  .qt-total b { font:500 1.7rem var(--f-display); color:var(--red); font-variant-numeric:tabular-nums; }
+  .rules { list-style:none; padding:0; margin:32px 0 0; display:grid; gap:0; }
+  .rules li { display:flex; gap:14px; color:var(--onyx-muted); padding:14px 0; border-top:1px solid var(--onyx-line); }
+  .rules code { font:500 .88em ui-monospace,SFMono-Regular,Menlo,monospace; color:#fff; background:rgba(255,255,255,.08); padding:1px 7px; border-radius:6px; }
+  .rules .ico { color:var(--growth); margin-top:3px; width:18px; height:18px; }
+  .band-dark .lede b { color:#fff; }
+  @media (max-width:900px) { .qt { grid-template-columns:1fr; gap:48px; } .qt-box { padding:22px; } }
+
+  /* Example month */
+  .example { display:grid; grid-template-columns:1fr 1.05fr; gap:64px; align-items:center; }
+  .example .lede + .lede { margin-top:14px; }
+  .tbl { overflow:hidden; border-radius:var(--r-lg); box-shadow:var(--shadow); }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:15px 24px; text-align:left; }
+  th { color:var(--muted); font:600 .72rem var(--f-body); letter-spacing:.12em; text-transform:uppercase; background:var(--paper-2); }
+  tbody tr { border-top:1px solid var(--line); }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td small { display:block; color:var(--muted); font-size:.82rem; margin-top:2px; }
+  .in { color:var(--emerald-2); font-weight:600; } .out { color:var(--red); font-weight:600; } .mv { color:var(--muted); }
+  .pill { display:inline-block; font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:999px;
+          background:var(--paper-2); color:var(--muted); margin-left:8px; vertical-align:2px; border:1px solid var(--line); }
+  .sumrow { display:grid; grid-template-columns:repeat(3,1fr); background:var(--onyx); color:#fff; }
+  .sumrow div { padding:18px 24px; }
+  .sumrow div + div { border-left:1px solid var(--onyx-line); }
+  .sumrow small { display:block; color:var(--onyx-muted); font-size:.8rem; }
+  .sumrow b { font:400 1.45rem var(--f-display); font-variant-numeric:tabular-nums; }
+  .sumrow .in { color:var(--growth); } .sumrow .out { color:#F9A39B; }
+  @media (max-width:860px) { .example { grid-template-columns:1fr; gap:40px; } th, td { padding:13px 16px; } .sumrow div { padding:14px 16px; } }
+
+  /* Screenshots */
+  .shots-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:44px; }
+  .shots-nav { display:flex; gap:10px; }
+  .round { width:50px; height:50px; border-radius:50%; border:1px solid var(--line-2); background:var(--card); color:var(--ink);
+           display:grid; place-items:center; cursor:pointer; transition:background-color .2s, border-color .2s, color .2s, opacity .2s; }
+  .round:hover { background:var(--onyx); color:#fff; border-color:var(--onyx); }
+  .round:disabled { opacity:.35; cursor:default; background:var(--card); color:var(--ink); border-color:var(--line-2); }
+  .strip { display:flex; gap:28px; overflow-x:auto; scroll-snap-type:x mandatory; padding:8px 24px 28px; margin:0 -24px; scrollbar-width:none; }
+  .strip::-webkit-scrollbar { display:none; }
+  .strip figure { flex:0 0 auto; width:min(236px,62vw); margin:0; scroll-snap-align:start; }
+  .strip img { border-radius:28px; aspect-ratio:9/20; width:100%; height:auto; border:6px solid #0B1311; box-shadow:var(--shadow); background:var(--paper); }
+  .strip figcaption { margin-top:18px; font-weight:600; text-align:center; }
+  .strip figcaption small { display:block; color:var(--muted); font-weight:400; font-size:.86rem; margin-top:2px; }
+  .demo-note { color:var(--muted); font-size:.92rem; margin-top:12px; }
+  .dots { display:flex; justify-content:center; gap:4px; margin-top:8px; }
+  .dots button { width:24px; height:24px; padding:0; border:0; background:none; cursor:pointer; display:grid; place-items:center; }
+  .dots button::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--line-2); transition:background-color .2s, width .2s var(--ease); }
+  .dots button[aria-current="true"]::before { background:var(--onyx); width:20px; border-radius:6px; }
+
+  /* Steps */
+  .steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:28px; counter-reset:s; position:relative; }
+  .steps::before { content:""; position:absolute; left:24px; right:24px; top:24px; height:1px; background:var(--line-2); }
+  .steps li { counter-increment:s; position:relative; }
+  .steps li::before { content:counter(s); display:grid; place-items:center; width:48px; height:48px; border-radius:50%; position:relative;
+                      background:var(--paper); border:1px solid var(--line-2); color:var(--emerald); font:500 1.25rem var(--f-display); margin-bottom:22px; }
+  .steps h3 { margin-bottom:8px; }
+  .steps p { color:var(--muted); font-size:.95rem; }
+  @media (max-width:1000px) {
+    .steps { grid-template-columns:1fr; gap:0; }
+    .steps::before { left:24px; right:auto; top:24px; bottom:24px; width:1px; height:auto; }
+    .steps li { display:grid; grid-template-columns:48px 1fr; column-gap:20px; padding-bottom:28px; }
+    .steps li::before { grid-row:span 2; margin:0; }
+    .steps h3 { margin-top:12px; }
+  }
+  .more-cta { text-align:center; margin-top:48px; }
+
+  /* Audience */
+  .who { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; justify-content:center; gap:12px; max-width:920px; margin-inline:auto; }
+  .who li { display:flex; align-items:center; gap:10px; padding:12px 20px 12px 14px; border-radius:999px; font-weight:500; background:var(--card);
+            border:1px solid var(--line); box-shadow:var(--shadow-sm); }
+  .who .ico { color:var(--emerald); width:20px; height:20px; }
+
+  /* Privacy */
+  .privacy { display:grid; grid-template-columns:auto 1fr; gap:48px; align-items:center; padding:56px; border-radius:var(--r-lg); color:#fff;
+             background:radial-gradient(500px 300px at 0% 0%, rgba(52,211,153,.16), transparent 70%), var(--onyx); box-shadow:var(--shadow-lg); }
+  .privacy h2 { color:#fff; }
+  .privacy .shield { width:104px; height:104px; color:var(--growth); stroke-width:1.1; }
+  .privacy p { color:var(--onyx-muted); margin-top:16px; max-width:62ch; }
+  .privacy p strong { color:#fff; font-weight:500; }
+  .privacy .btn { margin-top:28px; }
+  @media (max-width:680px) { .privacy { grid-template-columns:1fr; gap:24px; padding:32px 26px; } .privacy .shield { width:64px; height:64px; } }
+
+  /* FAQ */
+  .faq-wrap { display:grid; grid-template-columns:.8fr 1.2fr; gap:64px; align-items:start; }
+  .faq-wrap .head { position:sticky; top:110px; margin:0; }
+  .faq { border-top:1px solid var(--line-2); }
+  .faq details { border-bottom:1px solid var(--line-2); }
+  .faq summary { list-style:none; cursor:pointer; padding:24px 4px; display:flex; justify-content:space-between; align-items:center; gap:20px;
+                 font:500 1.15rem/1.35 var(--f-display); min-height:56px; transition:color .2s; }
+  .faq summary:hover { color:var(--emerald); }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary .ico { width:32px; height:32px; padding:7px; border-radius:50%; border:1px solid var(--line-2); box-sizing:border-box;
+                      transition:transform .3s var(--ease), background-color .2s, color .2s; color:var(--ink); }
+  .faq details[open] summary .ico { transform:rotate(45deg); background:var(--onyx); color:#fff; border-color:var(--onyx); }
+  .faq details p { padding:0 56px 26px 4px; color:var(--muted); }
+  @media (max-width:900px) { .faq-wrap { grid-template-columns:1fr; gap:32px; } .faq-wrap .head { position:static; } .faq details p { padding-right:4px; } }
+
+  /* Final CTA */
+  .final { display:grid; grid-template-columns:1fr auto; gap:48px; align-items:center; padding:64px; border-radius:var(--r-lg);
+           background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); position:relative; overflow:hidden; }
+  .final::after { content:""; position:absolute; right:-120px; top:-120px; width:420px; height:420px; border-radius:50%; pointer-events:none;
+                  background:radial-gradient(circle, rgba(11,122,82,.12), transparent 65%); }
+  .final h2 { font-size:clamp(2.1rem,4vw,3.2rem); }
+  .final .soon { margin-top:30px; }
+  .final .note { color:var(--muted); margin-top:22px; font-size:.98rem; }
+  .final .mark { width:184px; height:184px; border-radius:42px; box-shadow:var(--shadow-lg); position:relative; z-index:1; }
+  @media (max-width:760px) { .final { grid-template-columns:1fr; text-align:center; padding:40px 24px; }
+    .final .lede { margin-left:auto; margin-right:auto; } .final .mark { order:-1; width:120px; height:120px; border-radius:28px; margin:0 auto; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7M14 8h6v6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="38" height="38">Hishab Nikash</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#demo">Try it</a>
+      <a href="#screens">Screens</a>
+      <a href="how-to-use/">How to use</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-main" href="#download">Get the app</a>
+    </nav>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      <svg class="ico x" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="tag"><b>SOON</b>Coming to Google Play for Android</p>
+      <h1>All your money in one private ledger. <span>Every taka, in balance.</span></h1>
+      <p class="lede">Cash at home, two banks, bKash, a DPS, some US dollars and an investment or two. Hishab Nikash keeps them
+        all in one ledger on your phone, shows your real net worth in lakh format, and never mixes up moving money
+        with spending it.</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="#demo">Try quick text<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link" href="how-to-use/">See how it works<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+      <ul class="checks">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Works offline</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Backed up to your own Drive</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>৳ and lakh / crore</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Android 8.0+</li>
+      </ul>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="phone"><img src="assets/screenshots/02-home.webp" alt="" width="540" height="1200" fetchpriority="high"></div>
+      <div class="float kept"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg><div>Kept this month<small>what came in, minus what you spent</small></div></div>
+      <div class="float parse">
+        <code>bazar-1.2K, eggs-240, milk-180/-</code>
+        <div class="arrow">becomes one expense with 3 items</div>
+        <div class="row"><span>Bazar · Groceries</span><span>৳1,200</span></div>
+        <div class="row"><span>Eggs</span><span>৳240</span></div>
+        <div class="row"><span>Milk</span><span>৳180</span></div>
+        <div class="row t"><span>Total spent</span><span>৳1,620</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <ul class="rv">
+      <li><b>0</b><span>Servers holding your data</span></li>
+      <li><b>6</b><span>Account types, cash to dollars</span></li>
+      <li><b>30</b><span>Backups kept in your Drive</span></li>
+      <li><b>0.01</b><span>Taka: exact to the poisha</span></li>
+    </ul>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Why it exists</p>
+      <h2>Your money is in many places. <em>Your record of it shouldn't be.</em></h2>
+      <p class="lede">Most of us keep a spreadsheet that grows a new sheet every year, until a formula quietly breaks.
+        Hishab Nikash takes over from that spreadsheet, and can even import it.</p>
+    </div>
+    <div class="compare">
+      <div class="bad rv">
+        <h3><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>With a spreadsheet</h3>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Moving ৳10,000 from the bank to a DPS shows up as "spent"</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Totals drift, and nobody knows which row is wrong</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Money you forgot to write down simply disappears</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Loans you gave and took get mixed in with expenses</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Hard to fill in on a phone, standing at the bazar</li>
+        </ul>
+      </div>
+      <div class="good rv">
+        <h3><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>With Hishab Nikash</h3>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Transfers are transfers, so "In" and "Spent" stay honest</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Balances are worked out from your entries, never typed in twice</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Balance check finds the gap and keeps it as an "unexplained difference"</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Lent and owed are tracked per person, apart from spending</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>One tap on +, or type the same shorthand you always used</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="band-white">
+  <div class="wrap">
+    <div class="head center rv">
+      <p class="eyebrow">Features</p>
+      <h2>Everything your money does, <em>in one place</em></h2>
+      <p class="lede">Built for the way money really moves in Bangladesh: taka and lakhs, bKash and DPS, family loans and the odd dollar from freelancing.</p>
+    </div>
+
+    <div class="lead-feature rv">
+      <div>
+        <div class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></div>
+        <h3>Your real net worth, at a glance</h3>
+        <p>Home adds up everything you have: liquid money, savings &amp; foreign currency, investments, plus what you lent minus what you owe. This month's in, spent and kept sit right under it.</p>
+      </div>
+      <div class="worth" role="img" aria-label="Example: total worth 8,33,630 taka: liquid 6,09,630, savings and foreign 80,000, invested 1,44,000">
+        <small>Total worth (example)</small>
+        <div class="big">৳ 8,33,630</div>
+        <div class="mix"><i style="width:73%"></i><i style="width:10%"></i><i style="width:17%"></i></div>
+        <ul>
+          <li style="--c:var(--growth)">Liquid <b>৳6,09,630</b></li>
+          <li style="--c:#8FA8F0">Savings &amp; foreign <b>৳80,000</b></li>
+          <li style="--c:#D4AF37">Invested <b>৳1,44,000</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fgrid">
+      <div class="feat rv">
+        <div class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></div>
+        <h3>Moving money isn't spending</h3>
+        <p>Bank → DPS, bank → iFarmer, bKash → cash: a transfer changes two balances, but never your monthly "In" or "Spent".</p>
+      </div>
+      <div class="feat rv">
+        <div class="badge gold"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+        <h3>Balance check</h3>
+        <p>Type what each account really shows. Any gap is kept as an "unexplained difference" you can look into later, not silently fixed.</p>
+      </div>
+      <div class="feat rv">
+        <div class="badge gold"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+        <h3>Count cash, note by note</h3>
+        <p>Count your ৳1000 to ৳1 notes and coins; the total becomes your cash balance, and the counts are remembered for next time.</p>
+      </div>
+      <div class="feat rv">
+        <div class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8M12 9v8"/></svg></div>
+        <h3>Bring your spreadsheet</h3>
+        <p>Import .xlsx or .csv: a balance column per account, or one row per transaction. Check everything on a review screen first, and undo it if you want.</p>
+      </div>
+      <div class="feat rv">
+        <div class="badge blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M14 8h6v6"/></svg></div>
+        <h3>Investments, with maturity alerts</h3>
+        <p>iFarmer batches, shares, DPS and more. Home warns you when a batch is due; <b>Receive</b> brings the principal back and books the profit as income in one step.</p>
+      </div>
+      <div class="feat rv">
+        <div class="badge blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/></svg></div>
+        <h3>Loans &amp; lends, per person</h3>
+        <p>See who owes you and whom you owe. Mark an item as a gift or a loan; loans never count as spending, and repayments settle the oldest loan first.</p>
+      </div>
+      <div class="feat rv">
+        <div class="badge gold"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/></svg></div>
+        <h3>Assets &amp; rent</h3>
+        <p>Flats, vehicles, land: cost basis, rent this year and yield.</p>
+      </div>
+      <div class="feat rv">
+        <div class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Reports &amp; savings plan</h3>
+        <p>Twelve months of in and out, income history and a savings rule that tells you how much to put away.</p>
+      </div>
+      <div class="feat rv">
+        <div class="badge blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.2 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></div>
+        <h3>Taka and US dollars</h3>
+        <p>Keep USD accounts in dollars; Home converts them at your own rate.</p>
+      </div>
+      <div class="feat rv">
+        <div class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 9a4.5 4.5 0 0 1-1 9H7z"/><path d="M12 11v6M9 14l3 3 3-3"/></svg></div>
+        <h3>Backed up to your own Google Drive</h3>
+        <p>After changes, a compressed backup goes to a hidden app folder in your Drive; the newest 30 are kept. Add a passphrase to encrypt it. New phone? Sign in and restore.</p>
+      </div>
+      <div class="feat rv">
+        <div class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Locked, and yours to take away</h3>
+        <p>Fingerprint or phone PIN lock, and an option to hide amounts in the app switcher. Export everything to .xlsx any time; it opens in Excel or Google Sheets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="band-dark">
+  <div class="wrap qt">
+    <div class="rv">
+      <p class="eyebrow">Try it</p>
+      <h2>Type it the way <em>you always wrote it</em></h2>
+      <p class="lede">The Add entry screen has a <b>Quick text</b> box that reads the same shorthand people keep in notebooks and spreadsheets.
+        One line becomes one entry with many items, each with an amount and, where it can tell, a category. Try it here; it runs in this page only.</p>
+      <ul class="rules">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><code>K</code> means thousand and <code>L</code> or <code>lakh</code> means lakh: <code>tour-6K</code> is ৳6,000, <code>flat-1.5L</code> is ৳1,50,000.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><code>/-</code>, <code>tk</code> or <code>৳</code> mean plain taka: <code>milk-180/-</code>, <code>tk 500 tea</code>.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Split items with commas, <code>;</code>, <code>and</code> or <code>&amp;</code>. A <code>+</code> adds to the item before: <code>tour-6K+2K</code> is ৳8,000.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Lakh grouping is understood: <code>rent-1,20,000</code>.</span></li>
+      </ul>
+    </div>
+    <div class="qt-box rv" id="qt">
+      <label for="qt-input">Quick text</label>
+      <textarea id="qt-input" spellcheck="false" autocomplete="off" aria-describedby="qt-hint">bazar-1.2K, eggs-240, milk-180/-</textarea>
+      <p class="qt-hint" id="qt-hint">The items below update as you type.</p>
+      <div class="qt-ex" aria-label="Examples">
+        <span>Examples:</span>
+        <button type="button" data-qt="e-bill-4K, wifi-1,050 and gas bill 1.1K">Bills</button>
+        <button type="button" data-qt="tour-6K+2K; train ticket 1,450 tk">Travel</button>
+        <button type="button" data-qt="salary-nov-85K, freelance 12.5K">Income</button>
+        <button type="button" data-qt="doctor-1K pharmacy-640 pm-500">Mixed</button>
+      </div>
+      <div class="qt-out" aria-live="polite">
+        <ul class="qt-items"></ul>
+        <div class="qt-total"><span>3 items</span><b>৳1,620</b></div>
+      </div>
+      <noscript><p class="qt-hint">Turn on JavaScript to try quick text.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section id="example">
+  <div class="wrap example">
+    <div class="rv">
+      <p class="eyebrow">Example</p>
+      <h2>A month where the numbers <em>stay honest</em></h2>
+      <p class="lede">Salary comes in, ৳10,000 goes into a DPS, you lend a friend ৳5,000 and pay the bills. A spreadsheet would call
+        ৳49,870 "spent". Hishab Nikash knows the DPS is still your money and the loan will come back.</p>
+      <p class="lede">Your total worth only drops by what you really spent.</p>
+    </div>
+    <div class="card tbl rv">
+      <table>
+        <caption class="sr">Example month: what counts as in, spent, or neither</caption>
+        <thead><tr><th>Entry</th><th class="n">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Salary<small>Income · City Bank</small></td><td class="n in">+৳95,000</td></tr>
+          <tr><td>City Bank → DPS<span class="pill">Transfer</span><small>Not spending</small></td><td class="n mv">৳10,000</td></tr>
+          <tr><td>Lent to Arif<span class="pill">Loan</span><small>Shown under Lent, not spending</small></td><td class="n mv">৳5,000</td></tr>
+          <tr><td>Bazar, eggs, milk<small>Expense · Cash · 3 items</small></td><td class="n out">−৳1,620</td></tr>
+          <tr><td>Electricity, gas<small>Expense · Dutch-Bangla Bank</small></td><td class="n out">−৳2,850</td></tr>
+          <tr><td>Rent<small>Expense · City Bank</small></td><td class="n out">−৳30,400</td></tr>
+        </tbody>
+      </table>
+      <div class="sumrow">
+        <div><small>In</small><b class="in">৳95,000</b></div>
+        <div><small>Spent</small><b class="out">৳34,870</b></div>
+        <div><small>Kept</small><b>৳60,130</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="band-white">
+  <div class="wrap">
+    <div class="shots-head rv">
+      <div>
+        <p class="eyebrow">Screens</p>
+        <h2>A closer look <em>at the app</em></h2>
+        <p class="demo-note">Every screenshot uses invented demo data.</p>
+      </div>
+      <div class="shots-nav">
+        <button class="round" type="button" data-dir="-1" aria-label="Previous screenshots"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button class="round" type="button" data-dir="1" aria-label="Next screenshots"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+    <div class="strip" tabindex="0" aria-label="App screenshots, scroll sideways">
+      <figure><img src="assets/screenshots/02-home.webp" alt="Home: total worth, this month's in, spent and kept, recent entries" width="540" height="1200" loading="lazy"><figcaption>Home<small>Worth and this month</small></figcaption></figure>
+      <figure><img src="assets/screenshots/04-add-entry.webp" alt="New entry: an expense of 1,620 taka with three items" width="540" height="1200" loading="lazy"><figcaption>Add entry<small>One entry, many items</small></figcaption></figure>
+      <figure><img src="assets/screenshots/03-ledger.webp" alt="Ledger grouped by day with day totals and filters" width="540" height="1200" loading="lazy"><figcaption>Ledger<small>By day, with filters</small></figcaption></figure>
+      <figure><img src="assets/screenshots/05-reports.webp" alt="Monthly report of income and spending" width="540" height="1200" loading="lazy"><figcaption>Reports<small>Month by month</small></figcaption></figure>
+      <figure><img src="assets/screenshots/08-accounts.webp" alt="Accounts grouped by type: cash, banks, mobile wallets, savings" width="540" height="1200" loading="lazy"><figcaption>Accounts<small>Grouped by type</small></figcaption></figure>
+      <figure><img src="assets/screenshots/11-balance-check.webp" alt="Balance check: expected and actual amount for each account" width="540" height="1200" loading="lazy"><figcaption>Balance check<small>Expected vs actual</small></figcaption></figure>
+      <figure><img src="assets/screenshots/12-cash-counter.webp" alt="Cash counter: count notes from 1000 taka down to 1 taka" width="540" height="1200" loading="lazy"><figcaption>Count cash<small>Note by note</small></figcaption></figure>
+      <figure><img src="assets/screenshots/09-import-review.webp" alt="Import review: accounts and entries found in a spreadsheet, before anything is written" width="540" height="1200" loading="lazy"><figcaption>Import review<small>Check before it's written</small></figcaption></figure>
+      <figure><img src="assets/screenshots/07-more.webp" alt="More menu: accounts, loans, assets, income, savings plan, tools" width="540" height="1200" loading="lazy"><figcaption>More<small>Every tool in one list</small></figcaption></figure>
+      <figure><img src="assets/screenshots/01-sign-in.webp" alt="Sign in with Google" width="540" height="1200" loading="lazy"><figcaption>Sign in<small>Just your Google account</small></figcaption></figure>
+    </div>
+    <div class="dots" aria-label="Screenshot position"></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head center rv">
+      <p class="eyebrow">How it works</p>
+      <h2>Set up in <em>five minutes</em></h2>
+      <p class="lede">No password to make up. Just your Google account.</p>
+    </div>
+    <ol class="steps">
+      <li class="rv"><h3>Sign in with Google</h3><p>One tap. Your account identifies you and gives the app a private folder in your Drive for backups.</p></li>
+      <li class="rv"><h3>Add your accounts</h3><p>A Cash account is ready. Add your banks, bKash, DPS or dollars with today's balance, or import your spreadsheet.</p></li>
+      <li class="rv"><h3>Record as money moves</h3><p>Tap + and choose expense, income or transfer. Add items, or type them in quick text.</p></li>
+      <li class="rv"><h3>Check the month</h3><p>Home shows your worth and what came in, went out and stayed. Reports show the year.</p></li>
+      <li class="rv"><h3>Reconcile now and then</h3><p>Count your cash and run a balance check, so the app always matches real life.</p></li>
+    </ol>
+    <p class="more-cta rv"><a class="btn btn-ghost" href="how-to-use/">Read the full guide, with screenshots<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section id="who" style="padding-top:0">
+  <div class="wrap">
+    <div class="head center rv">
+      <p class="eyebrow">Made for</p>
+      <h2>Anyone whose money lives <em>in more than one place</em></h2>
+    </div>
+    <ul class="who rv">
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="6" r="2.5"/><circle cx="16" cy="6" r="2.5"/><path d="M4 21v-6a4 4 0 0 1 8 0v6M12 21v-6a4 4 0 0 1 8 0v6"/></svg>Families running a household</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Freelancers paid in dollars</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>bKash and Nagad users</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M14 8h6v6"/></svg>Small investors: DPS, iFarmer, shares</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/></svg>Landlords collecting rent</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8M12 9v8"/></svg>Anyone outgrowing a spreadsheet</li>
+    </ul>
+  </div>
+</section>
+
+<section id="privacy" style="padding-top:0">
+  <div class="wrap">
+    <div class="privacy rv">
+      <svg class="ico shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <div>
+        <h2>Your money, <em style="color:var(--growth)">your data</em></h2>
+        <p>Your ledger lives in a database <strong>on your phone</strong>. Backups go to a hidden app folder in <strong>your own</strong> Google Drive,
+          which only this app can open. There is no server of ours, no analytics and no tracking, and the developer never receives your data.</p>
+        <a class="btn btn-line-light" href="privacy-policy/">Read the privacy policy<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band-white">
+  <div class="wrap faq-wrap">
+    <div class="head rv">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions</h2>
+      <p class="lede">Something else? <a href="mailto:towfiq106@gmail.com?subject=Hishab%20Nikash">Email the developer</a>.</p>
+    </div>
+    <div class="faq rv">
+      <details><summary>When can I download it?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Hishab Nikash is finishing its last checks before it goes on Google Play. This page will link to the Play listing as soon as it's live.</p></details>
+      <details><summary>Does it work without internet?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Every screen works offline. Signing in the first time needs a connection, and backups wait until you're back online.</p></details>
+      <details><summary>Can I bring in my old spreadsheet?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Profile &amp; data › Import spreadsheet reads .xlsx and .csv files. It understands a balance column per account (one row per change) and one row per transaction (bank statements, other apps' exports, or the app's own CSV template). You see everything on a review screen before it's saved, and you can undo the import.</p></details>
+      <details><summary>Why doesn't a transfer count as spending?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Because the money is still yours. Moving ৳10,000 from your bank to a DPS lowers one balance and raises another; your total worth is the same. Counting it as "spent" would make every month look worse than it was.</p></details>
+      <details><summary>What's an "unexplained difference"?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>When you run a balance check and an account really holds less (or more) than your entries say, the gap is saved as an unexplained difference. It keeps your balances true without hiding that something wasn't written down, and you can turn it into a proper entry later.</p></details>
+      <details><summary>Can I keep US dollars?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Make the account a Foreign currency account in US dollars. Its balance stays in dollars, and Home converts it to taka at the rate you set.</p></details>
+      <details><summary>What happens if I lose my phone?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Install the app on the new phone, sign in with the same Google account and restore your newest backup from Google Drive. If you set a backup passphrase, you'll need it to restore.</p></details>
+      <details><summary>Can the developer see my data?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. There is no server. Your data is on your phone and in a hidden folder of your own Google Drive, which only the app can read.</p></details>
+      <details><summary>Is there an iPhone version?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Not yet. Hishab Nikash is for Android phones (Android 8.0 or newer).</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="final rv">
+      <div>
+        <p class="eyebrow">Get the app</p>
+        <h2>Coming soon <em>to Google Play</em></h2>
+        <p class="lede">Free for Android phones (8.0 or newer). Sign in with Google, add your accounts or import your spreadsheet, and see your whole picture in minutes.</p>
+        <span class="soon" role="img" aria-label="Coming soon on Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.2v17.6c0 .4.4.6.7.4L19 12.6c.4-.2.4-.8 0-1L4.7 2.8c-.3-.2-.7 0-.7.4z" fill="#34D399"/><path d="M4 3.2 13.6 12 4 20.8z" fill="#12A16A"/><path d="M19 11.6 15.8 9.8 13.6 12l2.2 2.2 3.2-1.8c.4-.2.4-.6 0-.8z" fill="#D4AF37"/></svg>
+          <span><small>Coming soon on</small><b>Google Play</b></span>
+        </span>
+        <p class="note">Until then, read <a href="how-to-use/">how it works</a>, or <a href="mailto:towfiq106@gmail.com?subject=Hishab%20Nikash%20launch">ask to be told when it's out</a>.</p>
+      </div>
+      <img class="mark" src="assets/logo.svg" alt="Hishab Nikash app icon" width="184" height="184" loading="lazy">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="38" height="38">Hishab Nikash</a>
+        <p>Every taka, in balance. A private, offline-first ledger for Android.</p>
+      </div>
+      <div>
+        <h4>The app</h4>
+        <ul><li><a href="#features">Features</a></li><li><a href="#demo">Try quick text</a></li><li><a href="#screens">Screens</a></li><li><a href="how-to-use/">How to use</a></li></ul>
+      </div>
+      <div>
+        <h4>Help &amp; legal</h4>
+        <ul><li><a href="#faq">FAQ</a></li><li><a href="privacy-policy/">Privacy policy</a></li><li><a href="delete-data/">Delete your data</a></li><li><a href="mailto:towfiq106@gmail.com">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base"><span>Hishab Nikash · Android app</span><span>Google Play and Google Drive are trademarks of Google LLC.</span></div>
+  </div>
+</footer>
+
+<script src="assets/quicktext.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script>
+(function () {
+  // Screenshot strip: arrows, dots, and disabled arrows at the ends
+  var strip = document.querySelector('.strip'), figs = [].slice.call(strip.querySelectorAll('figure'));
+  var prev = document.querySelector('.round[data-dir="-1"]'), next = document.querySelector('.round[data-dir="1"]');
+  var dotsBox = document.querySelector('.dots');
+  function step() { return figs[0].getBoundingClientRect().width + 28; }
+  var dots = figs.map(function (f, i) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.setAttribute('aria-label', 'Show screenshot ' + (i + 1) + ': ' + f.querySelector('figcaption').firstChild.textContent);
+    b.addEventListener('click', function () { strip.scrollTo({ left: step() * i, behavior: 'smooth' }); });
+    dotsBox.appendChild(b); return b;
+  });
+  function update() {
+    var i = Math.round(strip.scrollLeft / step()), end = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+    if (end) i = figs.length - 1;
+    dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    prev.disabled = strip.scrollLeft < 4; next.disabled = end;
+  }
+  [prev, next].forEach(function (b) {
+    b.addEventListener('click', function () { strip.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' }); });
+  });
+  strip.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update); update();
+})();
+</script>
+</body>
+</html>
