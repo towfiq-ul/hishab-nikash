@@ -64,6 +64,63 @@
   .gcta .play-get small { color:var(--onyx-muted); } .gcta .play-get small a { color:var(--growth); }
   .gcta .mark { width:150px; height:150px; border-radius:34px; }
   @media (max-width:700px) { .gcta { grid-template-columns:1fr; text-align:center; padding:40px 24px; } .gcta .mark { margin:0 auto; order:-1; width:110px; height:110px; border-radius:26px; } }
+  /* Step dial: a ring of steps 1-8. The current step sits at the top; scrolling down turns the ring clockwise,
+     scrolling up turns it back. The phone in the middle shows that step's screen. */
+  .dialgrid { display:grid; grid-template-columns:auto minmax(0,340px); justify-content:space-between; gap:40px; align-items:start; }
+  .js .gcol .gtext h2 { font-size:clamp(1.3rem,2vw,1.7rem); }
+  .js .gcol .gtext .lede { font-size:.97rem; margin-top:8px; }
+  .js .gcol .gnum { margin-bottom:10px; font-size:.68rem; }
+  .js .gcol .gsteps { margin-top:20px; } .js .gcol .gsteps li { font-size:.9rem; line-height:1.55; padding:10px 0 10px 40px; }
+  .js .gcol .gsteps li::before { width:26px; height:26px; top:10px; font-size:.82rem; }
+  .js .gcol .tip { font-size:.9rem; padding:13px 15px; }
+  .dial-col { position:sticky; top:84px; display:none; }
+  .js .dial-col { display:block; }
+  .js .gshots, .js .gstep > .nopic { display:none; }
+  .js .gstep { grid-template-columns:minmax(0,1fr); min-height:72vh; align-content:center; }
+  .js .gstep:nth-of-type(even) .gtext { order:0; }
+  .dial { --D:min(800px, calc(100vh - 150px), calc(100vw - 440px)); --R:calc(var(--D) * .465); --dot:clamp(40px, calc(var(--D) * .075), 58px); --pw:calc(var(--D) * .34); --rot:0deg; position:relative; width:var(--D); height:var(--D); max-width:100%; margin:0 auto; }
+  .dial .track { position:absolute; inset:calc(var(--D) / 2 - var(--R)); border-radius:50%; border:1px solid var(--line-2);
+                 background:radial-gradient(circle, var(--card) 0 62%, var(--paper-2) 100%); box-shadow:var(--shadow); }
+  .dial .notch { position:absolute; left:50%; top:calc(var(--D) / 2 - var(--R) - var(--dot) / 2 - 16px); width:2px; height:12px; margin-left:-1px; background:var(--gold); border-radius:2px; }
+  .dial .ring { position:absolute; inset:0; transform:rotate(var(--rot)); transition:transform .45s var(--ease); }
+  .dial .dot { --a:calc(var(--i) * -45deg); position:absolute; left:50%; top:50%; width:var(--dot); height:var(--dot); margin:calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2);
+               transform:rotate(var(--a)) translateY(calc(var(--R) * -1)) rotate(calc(var(--a) * -1 - var(--rot)));
+               transition:transform .45s var(--ease); display:grid; place-items:center; border-radius:50%; text-decoration:none;
+               background:var(--card); border:1px solid var(--line-2); color:var(--muted); font:500 1rem var(--f-display); cursor:pointer; }
+  .dial .dot b { font-weight:500; transition:transform .3s var(--ease); }
+  .dial .dot:hover { color:var(--emerald); border-color:var(--emerald); }
+  .dial .dot:focus-visible { outline:2px solid var(--emerald); outline-offset:3px; }
+  .dial .dot[aria-current] { background:var(--onyx); border-color:var(--onyx); color:#fff; box-shadow:0 8px 20px -8px rgba(15,26,23,.6); }
+  .dial .dot[aria-current] b { transform:scale(1.18); }
+  .dial .phone { position:absolute; left:50%; top:50%; width:var(--pw); aspect-ratio:9/20; transform:translate(-50%,-50%); padding:5px; border:0;
+                 border-radius:calc(var(--pw) * .13); background:#0B1311; box-shadow:var(--shadow-lg); cursor:zoom-in; overflow:hidden; }
+  .dial .phone .scr { position:absolute; inset:5px; width:calc(100% - 10px); height:calc(100% - 10px); object-fit:cover; object-position:top;
+                      border-radius:calc(var(--pw) * .1); opacity:0; transition:opacity .4s var(--ease); background:var(--paper); }
+  .dial .phone .scr.on { opacity:1; }
+  .dial .phone .note { position:absolute; inset:5px; border-radius:calc(var(--pw) * .1); background:linear-gradient(170deg,#24493F,var(--onyx));
+                       color:#fff; display:grid; place-content:center; justify-items:center; gap:10px; padding:12px; text-align:center;
+                       opacity:0; transition:opacity .4s var(--ease); font:500 .9rem/1.3 var(--f-display); }
+  .dial .phone .note img { width:56%; height:auto; }
+  .dial .phone.is-note { cursor:default; } .dial .phone.is-note .note { opacity:1; }
+  .dial-label { text-align:center; margin-top:6px; min-height:4.4em; }
+  .dial-label small { display:block; color:var(--emerald); font:600 .74rem var(--f-body); letter-spacing:.16em; text-transform:uppercase; }
+  .dial-label strong { display:block; font:500 1.35rem/1.25 var(--f-display); color:var(--ink); margin-top:6px; }
+  .dial-label span { display:block; color:var(--muted); font-size:.92rem; margin-top:4px; }
+  @media (prefers-reduced-motion:reduce) { .dial .ring, .dial .dot, .dial .phone .scr, .dial .phone .note { transition:none; } }
+  @media (max-width:1100px) { .dialgrid { grid-template-columns:auto minmax(0,320px); gap:28px; } }
+  @media (min-width:861px) and (max-height:880px) { .dial-col { top:84px; } .dial-label { margin-top:8px; min-height:4.6em; } }
+  @media (max-width:860px) {
+    .dialgrid { grid-template-columns:minmax(0,1fr); gap:0; }
+    .dial-col { top:72px; z-index:40; margin:0 -24px; padding:10px 20px; background:rgba(248,246,241,.94); -webkit-backdrop-filter:blur(12px);
+                backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+    .js .dial-col { display:flex; align-items:center; gap:16px; }
+    .dial { --D:272px; --R:122px; --dot:32px; --pw:86px; flex:none; margin:0; }
+    .dial .dot { font-size:.8rem; }
+    .dial .notch { height:8px; top:calc(var(--D) / 2 - var(--R) - var(--dot) / 2 - 11px); }
+    .dial-label { text-align:left; margin:0; min-height:0; }
+    .dial-label strong { font-size:1.1rem; }
+    .js .gstep { min-height:0; padding:48px 0; scroll-margin-top:370px; }
+  }
   /* Lightbox */
   .lb { position:fixed; inset:0; z-index:3000; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(8,14,12,.92);
         -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
@@ -110,20 +167,32 @@
     <p class="meta"><span>8 steps</span><span>About 10 minutes</span><span>Android 8.0 or newer</span></p>
   </div>
 
-  <nav class="gtoc" aria-label="Steps">
-    <ol>
-      <li><a href="#start"><b>1</b>Sign in</a></li>
-      <li><a href="#accounts"><b>2</b>Accounts</a></li>
-      <li><a href="#import"><b>3</b>Import</a></li>
-      <li><a href="#entry"><b>4</b>Add entries</a></li>
-      <li><a href="#home"><b>5</b>Home &amp; ledger</a></li>
-      <li><a href="#check"><b>6</b>Balance check</a></li>
-      <li><a href="#wealth"><b>7</b>Wealth &amp; reports</a></li>
-      <li><a href="#backup"><b>8</b>Backup &amp; safety</a></li>
-    </ol>
-  </nav>
 
   <div class="wrap guide">
+    <div class="dialgrid">
+    <aside class="dial-col" aria-label="Steps">
+      <div class="dial">
+        <div class="track"></div>
+        <span class="notch" aria-hidden="true"></span>
+        <nav class="ring" aria-label="Go to step">
+          <a class="dot" style="--i:0" href="#start" aria-label="Step 1: Sign in" title="Sign in"><b>1</b></a>
+          <a class="dot" style="--i:1" href="#accounts" aria-label="Step 2: Accounts" title="Accounts"><b>2</b></a>
+          <a class="dot" style="--i:2" href="#import" aria-label="Step 3: Import" title="Import"><b>3</b></a>
+          <a class="dot" style="--i:3" href="#entry" aria-label="Step 4: Add entries" title="Add entries"><b>4</b></a>
+          <a class="dot" style="--i:4" href="#home" aria-label="Step 5: Home &amp; ledger" title="Home &amp; ledger"><b>5</b></a>
+          <a class="dot" style="--i:5" href="#check" aria-label="Step 6: Balance check" title="Balance check"><b>6</b></a>
+          <a class="dot" style="--i:6" href="#wealth" aria-label="Step 7: Wealth &amp; reports" title="Wealth &amp; reports"><b>7</b></a>
+          <a class="dot" style="--i:7" href="#backup" aria-label="Step 8: Backup &amp; safety" title="Backup &amp; safety"><b>8</b></a>
+        </nav>
+        <button class="phone" type="button" aria-label="Open this screen full size">
+          <img class="scr on" alt="" width="540" height="1200">
+          <img class="scr" alt="" width="540" height="1200">
+          <span class="note" aria-hidden="true"><img src="../assets/logo.svg" alt="" width="80" height="80"><span></span></span>
+        </button>
+      </div>
+      <p class="dial-label" aria-live="polite"><small>Step 1 of 8</small><strong>Sign in with Google</strong><span></span></p>
+    </aside>
+    <div class="gcol">
     <section class="gstep rv" id="start">
       <div class="gtext">
         <span class="gnum">Step 1</span>
@@ -258,6 +327,9 @@
       </div>
     </section>
 
+    </div>
+    </div>
+
     <div class="gcta rv">
       <div>
         <h2>Get it on Google Play</h2>
@@ -300,18 +372,59 @@
 
 <script>
 (function () {
-  // Step chips follow the step in view
-  var chips = [].slice.call(document.querySelectorAll('.gtoc a'));
-  var steps = chips.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  function spy() {
-    var y = window.scrollY + 180, cur = 0;
-    steps.forEach(function (s, i) { if (s.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
-    chips.forEach(function (a, i) {
-      if (i === cur) { if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'step'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
-      else a.removeAttribute('aria-current');
-    });
+  // Step dial: the ring turns with the scroll (down = clockwise, up = anticlockwise); the current step's dot sits at the top
+  // and its screen shows in the phone. Two-screen steps switch halfway through the step.
+  var dial = document.querySelector('.dial');
+  var dots = [].slice.call(dial.querySelectorAll('.dot'));
+  var steps = dots.map(function (d) { return document.querySelector(d.getAttribute('href')); });
+  var data = steps.map(function (sec) {
+    return {
+      title: sec.querySelector('h2').textContent,
+      shots: [].slice.call(sec.querySelectorAll('.shot')).map(function (f) {
+        var img = f.querySelector('img');
+        return { src: img.getAttribute('src'), alt: img.alt, cap: (f.querySelector('figcaption') || {}).textContent || '' };
+      })
+    };
+  });
+  var phone = dial.querySelector('.phone'), layers = [].slice.call(phone.querySelectorAll('.scr')), front = 0;
+  var note = phone.querySelector('.note > span');
+  var label = document.querySelector('.dial-label'), lSmall = label.querySelector('small'), lStrong = label.querySelector('strong'), lSpan = label.querySelector('span');
+  var shown = null, active = -1;
+  function showShot(shot) {
+    if (!shot) { phone.classList.add('is-note'); layers.forEach(function (l) { l.classList.remove('on'); }); shown = null; return; }
+    phone.classList.remove('is-note');
+    if (shown === shot.src) { layers[front].classList.add('on'); return; }
+    shown = shot.src;
+    var next = layers[1 - front];
+    next.onload = function () { if (shown !== shot.src) return; next.classList.add('on'); layers[front].classList.remove('on'); front = 1 - front; };
+    next.alt = shot.alt; next.src = shot.src;
   }
-  window.addEventListener('scroll', spy, { passive: true }); spy();
+  function update() {
+    var y = window.scrollY + window.innerHeight * 0.45, n = steps.length, i = 0;
+    var tops = steps.map(function (s) { return s.getBoundingClientRect().top + window.scrollY; });
+    for (var k = 0; k < n; k++) if (tops[k] <= y) i = k;
+    var end = i < n - 1 ? tops[i + 1] : tops[i] + steps[i].offsetHeight;
+    var frac = Math.min(1, Math.max(0, (y - tops[i]) / Math.max(1, end - tops[i])));
+    // Turn only in the last 30% of a step, so the current dot stays on top while you read
+    var turn = i < n - 1 ? Math.min(1, Math.max(0, (frac - 0.7) / 0.3)) : 0;
+    dial.style.setProperty('--rot', ((i + turn) * 45) + 'deg');
+    var cur = turn > 0.5 ? i + 1 : i;
+    var d = data[cur], shot = d.shots.length > 1 && cur === i && frac >= 0.4 ? d.shots[1] : d.shots[0];
+    if (cur !== active) {
+      active = cur;
+      dots.forEach(function (dot, k) { if (k === cur) dot.setAttribute('aria-current', 'step'); else dot.removeAttribute('aria-current'); });
+      lSmall.textContent = 'Step ' + (cur + 1) + ' of ' + n;
+      lStrong.textContent = d.title;
+      note.textContent = d.title;
+    }
+    lSpan.textContent = shot ? shot.cap : 'Profile & data';
+    showShot(shot);
+  }
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 
   // Lightbox
   var lb = document.querySelector('.lb'), lbImg = lb.querySelector('img'), close = lb.querySelector('button'), last = null;
@@ -324,6 +437,11 @@
     });
   });
   close.addEventListener('click', shut);
+  phone.addEventListener('click', function () {
+    if (!shown) return;
+    last = phone; lbImg.src = shown; lbImg.alt = layers[front].alt;
+    lb.classList.add('open'); document.body.style.overflow = 'hidden'; close.focus();
+  });
   lb.addEventListener('click', function (e) { if (e.target === lb) shut(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) shut(); });
 })();

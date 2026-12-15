@@ -190,6 +190,122 @@
   .dots button::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--line-2); transition:background-color .2s, width .2s var(--ease); }
   .dots button[aria-current="true"]::before { background:var(--onyx); width:20px; border-radius:6px; }
 
+  /* Features as an orbit: two rings of feature icons turn slowly in opposite directions around a disc that shows the chosen
+     feature. Hover pauses; the grid below stays as the no-JavaScript fallback. */
+  .orbit { display:none; }
+  .js #features .fgrid { display:none; }
+  .js .orbit { --D:min(820px, calc(100vw - 48px)); --ri:calc(var(--D) * .3); --ro:calc(var(--D) * .455); --b:clamp(46px, calc(var(--D) * .078), 64px);
+               display:block; position:relative; width:var(--D); height:var(--D); margin:24px auto 44px; }
+  .orbit .path { position:absolute; left:50%; top:50%; border-radius:50%; border:1px dashed var(--line-2); transform:translate(-50%,-50%); }
+  .orbit .path.in { width:calc(var(--ri) * 2); height:calc(var(--ri) * 2); }
+  .orbit .path.out { width:calc(var(--ro) * 2); height:calc(var(--ro) * 2); border-style:solid; border-color:var(--line); }
+  .orbit .ring { position:absolute; inset:0; animation:orbit-spin 110s linear infinite; pointer-events:none; }
+  .orbit .sat { pointer-events:auto; z-index:1; }
+  .orbit .path, .orbit .core { pointer-events:none; } .orbit .core a { pointer-events:auto; }
+  .orbit .ring.out { animation-duration:160s; animation-direction:reverse; }
+  .orbit .sat { position:absolute; left:50%; top:50%; width:var(--b); height:var(--b); margin:calc(var(--b) / -2) 0 0 calc(var(--b) / -2);
+                transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1)); }
+  .orbit .sat .body { position:relative; width:100%; height:100%; animation:orbit-spin 110s linear infinite reverse; }
+  .orbit .ring.out .sat .body { animation-duration:160s; animation-direction:normal; }
+  .orbit .sat button { position:absolute; inset:0; padding:0; border-radius:50%; border:1px solid var(--line-2); background:var(--card); cursor:pointer;
+                       display:grid; place-items:center; color:var(--emerald); box-shadow:var(--shadow-sm);
+                       transition:transform .3s var(--ease), background-color .3s, color .3s, border-color .3s, box-shadow .3s; }
+  .orbit .sat button.gold { color:var(--gold-text); } .orbit .sat button.blue { color:var(--blue); }
+  .orbit .sat button .ico { width:44%; height:44%; }
+  .orbit .sat button:hover { transform:scale(1.1); border-color:var(--emerald); }
+  .orbit .sat button:focus-visible { outline:2px solid var(--emerald); outline-offset:3px; }
+  .orbit .sat button[aria-pressed="true"] { background:var(--onyx); color:#fff; border-color:var(--onyx); transform:scale(1.18);
+                                            box-shadow:0 0 0 6px rgba(11,122,82,.14), var(--shadow); }
+  .orbit .sat small { position:absolute; left:50%; top:calc(100% + 8px); transform:translateX(-50%); width:max-content; max-width:120px; text-align:center;
+                      font:500 .74rem/1.25 var(--f-body); color:var(--muted); pointer-events:none; transition:color .3s; }
+  .orbit .sat button[aria-pressed="true"] + small { color:var(--ink); font-weight:600; }
+  .orbit:hover .ring, .orbit:hover .sat .body, .orbit:focus-within .ring, .orbit:focus-within .sat .body { animation-play-state:paused; }
+  .orbit .core { position:absolute; left:50%; top:50%; width:calc(var(--D) * .46); height:calc(var(--D) * .46); transform:translate(-50%,-50%);
+                 border-radius:50%; background:radial-gradient(circle at 50% 30%, #fff, var(--paper) 80%); border:1px solid var(--line);
+                 box-shadow:var(--shadow-lg), inset 0 0 0 8px var(--card); display:grid; place-content:center; justify-items:center; text-align:center;
+                 padding:0 calc(var(--D) * .065); }
+  .orbit .core .badge { margin-bottom:12px; transition:transform .4s var(--ease); }
+  .orbit .core h3 { font:500 clamp(1.1rem,2.2vw,1.45rem)/1.2 var(--f-display); }
+  .orbit .core p { color:var(--muted); font-size:.9rem; line-height:1.55; margin-top:8px; }
+  .orbit .core .swap { transition:opacity .25s var(--ease), transform .35s var(--ease); display:grid; justify-items:center; }
+  .orbit .core .swap.out { opacity:0; transform:translateY(8px) scale(.98); }
+  .orbit-detail { display:none; }
+  @keyframes orbit-spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce) { .orbit .ring, .orbit .sat .body { animation:none; } .orbit .core .swap { transition:none; } }
+  @media (max-width:760px) {
+    .js .orbit { --D:calc(100vw - 32px); --ri:calc(var(--D) * .29); --ro:calc(var(--D) * .44); margin-top:8px; }
+    .orbit .sat small { display:none; }
+    .orbit .core { width:calc(var(--D) * .42); height:calc(var(--D) * .42); padding:0 14px; }
+    .orbit .core p { display:none; }
+    .orbit .core .badge { width:40px; height:40px; margin-bottom:6px; }
+    .orbit .core h3 { font-size:1rem; }
+    .js .orbit-detail { display:block; max-width:520px; margin:8px auto 0; padding:20px 22px; text-align:center; }
+    .orbit-detail p { color:var(--body); }
+  }
+
+  /* Screens as a clock face: screens sit around the rim like hour marks, a gold hand sweeps clockwise to the one in the
+     middle phone. Falls back to the strip above without JavaScript. */
+  .clockwrap { display:none; }
+  .js #screens .strip, .js #screens .dots, .js #screens .shots-nav { display:none; }
+  .js .clockwrap { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:56px; align-items:center; }
+  .clock { --D:min(720px, calc(100vw - 48px)); --R:calc(var(--D) * .455); --tw:calc(var(--D) * .066); --pw:calc(var(--D) * .3); --ang:0deg;
+           position:relative; width:var(--D); height:var(--D); border-radius:50%; outline:none; touch-action:pan-y; }
+  .clock:focus-visible { box-shadow:0 0 0 3px var(--emerald); }
+  .clock .bezel { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 50% 42%, #fff, var(--paper) 72%);
+                  border:1px solid var(--line); box-shadow:var(--shadow-lg), inset 0 0 0 10px var(--card); }
+  .clock .bezel::before { content:""; position:absolute; inset:12px; border-radius:50%;
+                          background:repeating-conic-gradient(from -.4deg, var(--line-2) 0 .8deg, transparent .8deg 6deg);
+                          -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+                          mask:radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px)); }
+  .clock .bezel::after { content:""; position:absolute; inset:22%; border-radius:50%; background:radial-gradient(circle, rgba(11,122,82,.10), transparent 70%); }
+  .clock .hand { position:absolute; left:50%; top:50%; width:3px; margin-left:-1.5px; height:calc(var(--R) - var(--tw) * 1.6); border-radius:3px;
+                 transform-origin:50% 0; transform:rotate(calc(var(--ang) + 180deg)); background:linear-gradient(to bottom, rgba(184,145,47,.15), var(--gold));
+                 transition:transform .8s cubic-bezier(.34,1.45,.5,1); z-index:1; }
+  .clock .hand i { position:absolute; left:50%; bottom:-6px; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:var(--gold);
+                   box-shadow:0 0 0 4px rgba(184,145,47,.18); }
+  .clock .pin { position:absolute; left:50%; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:var(--onyx); z-index:1; }
+  .clock .mark { --s:1; position:absolute; left:50%; top:50%; width:var(--tw); aspect-ratio:9/20; padding:0; border:0; cursor:pointer; z-index:2;
+                 margin:calc(var(--tw) * -10 / 9) 0 0 calc(var(--tw) / -2); border-radius:calc(var(--tw) * .2); background:#0B1311;
+                 transform:rotate(calc(var(--i) * 36deg)) translateY(calc(var(--R) * -1)) rotate(calc(var(--i) * -36deg)) scale(var(--s));
+                 transition:transform .5s var(--ease), opacity .3s, box-shadow .3s; opacity:.55; box-shadow:var(--shadow-sm); }
+  .clock .mark img { position:absolute; inset:2px; width:calc(100% - 4px); height:calc(100% - 4px); object-fit:cover; object-position:top;
+                     border-radius:calc(var(--tw) * .15); filter:saturate(.6); transition:filter .3s; }
+  .clock .mark:hover, .clock .mark:focus-visible { opacity:1; }
+  .clock .mark:focus-visible { outline:2px solid var(--emerald); outline-offset:3px; }
+  .clock .mark[aria-current] { --s:1.4; opacity:1; box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--emerald), var(--shadow); }
+  .clock .mark[aria-current] img { filter:none; }
+  .clock .face { position:absolute; left:50%; top:50%; width:var(--pw); aspect-ratio:9/20; margin:0; transform:translate(-50%,-50%); z-index:3;
+                 padding:calc(var(--pw) * .035); background:#0B1311; border-radius:calc(var(--pw) * .16); box-shadow:var(--shadow-lg); }
+  .clock .face img { position:absolute; inset:calc(var(--pw) * .035); width:calc(100% - var(--pw) * .07); height:calc(100% - var(--pw) * .07);
+                     object-fit:cover; object-position:top; border-radius:calc(var(--pw) * .125); background:var(--paper);
+                     opacity:0; transform:scale(.94) rotate(-2deg); transition:opacity .5s var(--ease), transform .6s var(--ease); }
+  .clock .face img.on { opacity:1; transform:none; }
+  .clock .face { cursor:zoom-in; transition:transform .45s var(--ease), box-shadow .3s; }
+  .clock .face:focus-visible { outline:3px solid var(--emerald); outline-offset:4px; }
+  .clock .face.zoom { z-index:60; cursor:zoom-out; box-shadow:0 40px 120px rgba(8,14,12,.5); }
+  .clock .face.tracking { transition:transform .12s linear, box-shadow .3s; }
+  .clock-dim { position:fixed; inset:0; z-index:55; background:rgba(15,26,23,.6); opacity:0; pointer-events:none; transition:opacity .35s var(--ease); }
+  .clock-info { max-width:420px; }
+  .clock-count { display:flex; align-items:baseline; gap:10px; font-family:var(--f-display); color:var(--muted); }
+  .clock-count b { font:500 clamp(3rem,6vw,4.6rem)/1 var(--f-display); color:var(--ink); font-variant-numeric:tabular-nums; }
+  .clock-count span { font-size:1.3rem; }
+  .clock-title { font:500 clamp(1.5rem,2.6vw,2rem)/1.2 var(--f-display); margin-top:18px; }
+  .clock-sub { color:var(--emerald-2); font-weight:600; margin-top:6px; }
+  .clock-desc { color:var(--muted); margin-top:12px; min-height:3.3em; }
+  .clock-ctrl { display:flex; gap:10px; margin-top:28px; }
+  .clock-ctrl .round[aria-pressed="false"] { background:var(--emerald-soft); border-color:var(--emerald); color:var(--emerald-2); }
+  .clock-bar { height:3px; margin-top:22px; background:var(--line); border-radius:3px; overflow:hidden; max-width:240px; }
+  .clock-bar i { display:block; height:100%; width:0; background:var(--gold); }
+  .clock-bar i.run { animation:clockbar var(--tick, 4s) linear forwards; }
+  @keyframes clockbar { to { width:100%; } }
+  @media (prefers-reduced-motion:reduce) { .clock .hand, .clock .mark, .clock .face img { transition:none; } .clock-bar { display:none; } }
+  @media (max-width:1100px) { .clock { --D:min(600px, calc(100vw - 48px)); } .js .clockwrap { gap:36px; } }
+  @media (max-width:900px) {
+    .js .clockwrap { grid-template-columns:1fr; justify-items:center; gap:28px; }
+    .clock { --D:min(560px, calc(100vw - 32px)); }
+    .clock-info { text-align:center; } .clock-count, .clock-ctrl { justify-content:center; } .clock-bar { margin-inline:auto; }
+  }
+
   /* Steps */
   .steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:28px; counter-reset:s; position:relative; }
   .steps::before { content:""; position:absolute; left:24px; right:24px; top:24px; height:1px; background:var(--line-2); }
@@ -446,6 +562,13 @@
         <p>Fingerprint or phone PIN lock, and an option to hide amounts in the app switcher. Export everything to .xlsx any time; it opens in Excel or Google Sheets.</p>
       </div>
     </div>
+    <div class="orbit" role="group" aria-label="Features. Hover or tap an icon to read about it.">
+      <span class="path out" aria-hidden="true"></span><span class="path in" aria-hidden="true"></span>
+      <div class="ring in"></div>
+      <div class="ring out"></div>
+      <div class="core" aria-live="polite"><div class="swap"><div class="badge"></div><h3></h3><p></p></div></div>
+    </div>
+    <div class="orbit-detail card" aria-hidden="true"><p></p></div>
   </div>
 </section>
 
@@ -540,6 +663,26 @@
       <figure><img src="assets/screenshots/01-sign-in.webp" alt="Sign in with Google" width="540" height="1200" loading="lazy"><figcaption>Sign in<small>Just your Google account</small></figcaption></figure>
     </div>
     <div class="dots" aria-label="Screenshot position"></div>
+    <div class="clockwrap">
+      <div class="clock-info">
+        <p class="clock-count" aria-hidden="true"><b>01</b><span>/ 10</span></p>
+        <h3 class="clock-title" aria-live="polite">Home</h3>
+        <p class="clock-sub"></p>
+        <p class="clock-desc"></p>
+        <div class="clock-ctrl">
+          <button class="round" type="button" data-dir="-1" aria-label="Previous screen"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button class="round play" type="button" aria-pressed="true" aria-label="Pause the clock"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M9 6v12M15 6v12"/></svg></button>
+          <button class="round" type="button" data-dir="1" aria-label="Next screen"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+        <div class="clock-bar" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="clock" tabindex="0" role="group" aria-roledescription="carousel" aria-label="App screens. Use the left and right arrow keys.">
+        <div class="bezel"></div>
+        <div class="hand"><i></i></div>
+        <span class="pin"></span>
+        <figure class="face" role="button" tabindex="0" aria-label="Zoom in on this screen"><img class="on" alt="" width="540" height="1200"><img alt="" width="540" height="1200"></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -657,28 +800,170 @@
 <script src="assets/site.js" defer></script>
 <script>
 (function () {
-  // Screenshot strip: arrows, dots, and disabled arrows at the ends
-  var strip = document.querySelector('.strip'), figs = [].slice.call(strip.querySelectorAll('figure'));
-  var prev = document.querySelector('.round[data-dir="-1"]'), next = document.querySelector('.round[data-dir="1"]');
-  var dotsBox = document.querySelector('.dots');
-  function step() { return figs[0].getBoundingClientRect().width + 28; }
-  var dots = figs.map(function (f, i) {
-    var b = document.createElement('button'); b.type = 'button';
-    b.setAttribute('aria-label', 'Show screenshot ' + (i + 1) + ': ' + f.querySelector('figcaption').firstChild.textContent);
-    b.addEventListener('click', function () { strip.scrollTo({ left: step() * i, behavior: 'smooth' }); });
-    dotsBox.appendChild(b); return b;
+  // Features orbit: 5 icons on the inner ring, the rest on the outer ring, turning in opposite directions.
+  var feats = [].slice.call(document.querySelectorAll('#features .fgrid .feat')).map(function (f) {
+    var badge = f.querySelector('.badge');
+    return { cls: badge.className.replace('badge', '').trim(), icon: badge.innerHTML, title: f.querySelector('h3').textContent, text: f.querySelector('p').innerHTML };
   });
-  function update() {
-    var i = Math.round(strip.scrollLeft / step()), end = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
-    if (end) i = figs.length - 1;
-    dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-    prev.disabled = strip.scrollLeft < 4; next.disabled = end;
+  var orbit = document.querySelector('.orbit');
+  if (orbit && feats.length) {
+    var ringIn = orbit.querySelector('.ring.in'), ringOut = orbit.querySelector('.ring.out');
+    var core = orbit.querySelector('.core .swap'), coreBadge = core.querySelector('.badge'), coreH = core.querySelector('h3'), coreP = core.querySelector('p');
+    var detailP = document.querySelector('.orbit-detail p');
+    var nIn = Math.min(5, feats.length), nOut = feats.length - nIn, fcur = -1, ftimer = null, fheld = false, fseen = false;
+    var short = function (t) { return t.replace(/,.*$/, '').replace(/^Backed up to your own /, '').replace(/^Locked, and yours to take away$/, 'Lock & export'); };
+    var sats = feats.map(function (f, i) {
+      var inner = i < nIn, k = inner ? i : i - nIn, count = inner ? nIn : nOut;
+      var sat = document.createElement('div'); sat.className = 'sat';
+      sat.style.setProperty('--a', (k * 360 / count + (inner ? 0 : 180 / count)) + 'deg');
+      sat.style.setProperty('--r', inner ? 'var(--ri)' : 'var(--ro)');
+      sat.innerHTML = '<div class="body"><button type="button" class="' + f.cls + '" aria-pressed="false"></button><small></small></div>';
+      var b = sat.querySelector('button'); b.innerHTML = f.icon; b.setAttribute('aria-label', f.title);
+      sat.querySelector('small').textContent = short(f.title);
+      b.addEventListener('mouseenter', function () { pick(i); });
+      b.addEventListener('focus', function () { pick(i); });
+      b.addEventListener('click', function () { pick(i); });
+      (inner ? ringIn : ringOut).appendChild(sat); return b;
+    });
+    function pick(i) {
+      i = (i % feats.length + feats.length) % feats.length;
+      if (i === fcur) return; fcur = i;
+      sats.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      core.classList.add('out');
+      setTimeout(function () {
+        var f = feats[fcur];
+        coreBadge.className = 'badge ' + f.cls; coreBadge.innerHTML = f.icon;
+        coreH.textContent = f.title; coreP.innerHTML = f.text; if (detailP) detailP.innerHTML = f.text;
+        core.classList.remove('out');
+      }, 180);
+      frestart();
+    }
+    var freduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function frestart() {
+      clearTimeout(ftimer);
+      if (freduce || fheld || !fseen) return;
+      ftimer = setTimeout(function () { pick(fcur + 1); }, 5000);
+    }
+    orbit.addEventListener('mouseenter', function () { fheld = true; frestart(); });
+    orbit.addEventListener('mouseleave', function () { fheld = false; frestart(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { fseen = es[0].isIntersecting; frestart(); }, { threshold: .3 }).observe(orbit);
+    } else { fseen = true; }
+    pick(0);
   }
-  [prev, next].forEach(function (b) {
-    b.addEventListener('click', function () { strip.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' }); });
+
+  // Screens clock: marks around the rim, a hand that sweeps clockwise, the chosen screen in the middle phone.
+  var figs = [].slice.call(document.querySelectorAll('#screens .strip figure')).map(function (f) {
+    var img = f.querySelector('img'), cap = f.querySelector('figcaption');
+    return { src: img.getAttribute('src'), alt: img.alt, title: cap.firstChild.textContent.trim(), sub: (cap.querySelector('small') || {}).textContent || '' };
   });
-  strip.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
-  window.addEventListener('resize', update); update();
+  var clock = document.querySelector('.clock'), n = figs.length, step = 360 / n;
+  var faceImgs = [].slice.call(clock.querySelectorAll('.face img')), front = 0;
+  var info = document.querySelector('.clock-info');
+  var countB = info.querySelector('.clock-count b'), titleEl = info.querySelector('.clock-title');
+  var subEl = info.querySelector('.clock-sub'), descEl = info.querySelector('.clock-desc');
+  var playBtn = info.querySelector('.play'), bar = info.querySelector('.clock-bar i');
+  info.querySelector('.clock-count span').textContent = '/ ' + String(n).padStart(2, '0');
+  var marks = figs.map(function (f, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'mark'; b.style.setProperty('--i', i);
+    b.setAttribute('aria-label', 'Screen ' + (i + 1) + ': ' + f.title);
+    b.innerHTML = '<img alt="" loading="lazy" width="540" height="1200">';
+    b.firstChild.src = f.src;
+    b.addEventListener('click', function () { go(i, true); });
+    clock.appendChild(b); return b;
+  });
+  var cur = -1, ang = 0;
+  function go(i, user) {
+    i = (i % n + n) % n;
+    if (i === cur) return;
+    // the hand always turns clockwise for "next" and back for "previous", never the long way round
+    var diff = ((i - (cur < 0 ? 0 : cur)) % n + n) % n; if (diff > n / 2) diff -= n;
+    ang += diff * step; cur = i;
+    clock.style.setProperty('--ang', ang + 'deg');
+    marks.forEach(function (m, k) { if (k === i) m.setAttribute('aria-current', 'true'); else m.removeAttribute('aria-current'); });
+    var f = figs[i], next = faceImgs[1 - front];
+    next.onload = function () { if (cur !== i) return; next.classList.add('on'); faceImgs[front].classList.remove('on'); front = 1 - front; };
+    next.alt = f.alt; next.src = f.src;
+    countB.textContent = String(i + 1).padStart(2, '0');
+    titleEl.textContent = f.title; subEl.textContent = f.sub; descEl.textContent = f.alt;
+    if (user) restart();
+  }
+  // Ticks on by itself like a clock; pauses on hover/focus, when off screen, or with reduced motion
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, playing = !reduce, held = false, inView = false, timer = null, TICK = 4000;
+  info.style.setProperty('--tick', TICK + 'ms');
+  function setPlayIcon() {
+    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    playBtn.setAttribute('aria-label', playing ? 'Pause the clock' : 'Play the clock');
+    playBtn.querySelector('svg').innerHTML = playing ? '<path d="M9 6v12M15 6v12"/>' : '<path d="M8 5l11 7-11 7z"/>';
+  }
+  function restart() {
+    clearTimeout(timer); bar.classList.remove('run');
+    if (!playing || held || !inView) return;
+    void bar.offsetWidth; bar.classList.add('run');
+    timer = setTimeout(function () { go(cur + 1); restart(); }, TICK);
+  }
+  playBtn.addEventListener('click', function () { playing = !playing; setPlayIcon(); restart(); });
+  [].slice.call(info.querySelectorAll('.round[data-dir]')).forEach(function (b) {
+    b.addEventListener('click', function () { go(cur + Number(b.dataset.dir), true); });
+  });
+  [clock, info].forEach(function (el) {
+    el.addEventListener('mouseenter', function () { held = true; restart(); });
+    el.addEventListener('mouseleave', function () { held = false; restart(); });
+  });
+  clock.addEventListener('focusin', function () { held = true; restart(); });
+  clock.addEventListener('focusout', function () { held = false; restart(); });
+  clock.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(cur + 1, true); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(cur - 1, true); }
+  });
+  var sx = null;
+  clock.addEventListener('pointerdown', function (e) { sx = e.target.closest('.face') ? null : e.clientX; });
+  clock.addEventListener('pointerup', function (e) {
+    if (sx === null) return; var dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true);
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; restart(); }, { threshold: .35 }).observe(clock);
+  } else { inView = true; }
+  // Click the middle phone to zoom it to the centre of the window; moving the mouse shrinks it back step by step.
+  var face = clock.querySelector('.face'), dim = document.createElement('div'), zoom = null;
+  dim.className = 'clock-dim'; document.body.appendChild(dim);
+  function paintZoom() {
+    if (!zoom) {
+      face.style.transform = ''; face.classList.remove('zoom', 'tracking'); dim.style.opacity = '0'; dim.style.pointerEvents = 'none';
+      face.setAttribute('aria-label', 'Zoom in on this screen'); return;
+    }
+    var t = zoom.t, sc = 1 + (zoom.s0 - 1) * t;
+    face.style.transform = 'translate(-50%,-50%) translate(' + (zoom.dx * t) + 'px,' + (zoom.dy * t) + 'px) scale(' + sc + ')';
+    dim.style.opacity = String(t); dim.style.pointerEvents = t > 0 ? 'auto' : 'none';
+  }
+  function zoomIn() {
+    var r = face.getBoundingClientRect();
+    var s0 = Math.max(1.2, Math.min(2.8, window.innerHeight * 0.9 / r.height, window.innerWidth * 0.92 / r.width));
+    zoom = { t: 1, s0: s0, dx: window.innerWidth / 2 - (r.left + r.width / 2), dy: window.innerHeight / 2 - (r.top + r.height / 2), lx: null, ly: null };
+    face.classList.add('zoom'); face.setAttribute('aria-label', 'Zoom out');
+    held = true; restart(); paintZoom();
+  }
+  function zoomOut() { if (!zoom) return; zoom = null; paintZoom(); held = clock.matches(':hover'); restart(); }
+  face.addEventListener('click', function (e) { e.stopPropagation(); if (zoom) zoomOut(); else zoomIn(); });
+  face.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (zoom) zoomOut(); else zoomIn(); }
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!zoom || e.pointerType !== 'mouse') return;
+    if (zoom.lx === null) { zoom.lx = e.clientX; zoom.ly = e.clientY; return; }
+    var d = Math.hypot(e.clientX - zoom.lx, e.clientY - zoom.ly);
+    zoom.lx = e.clientX; zoom.ly = e.clientY;
+    zoom.t = Math.max(0, zoom.t - d / 700);
+    face.classList.add('tracking'); paintZoom();
+    if (zoom.t <= 0.02) zoomOut();
+  });
+  dim.addEventListener('click', zoomOut);
+  window.addEventListener('scroll', zoomOut, { passive: true });
+  window.addEventListener('resize', zoomOut);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zoomOut(); });
+  setPlayIcon(); go(0); restart();
 })();
 </script>
 </body>
