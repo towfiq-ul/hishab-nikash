@@ -117,7 +117,7 @@
   footer a:hover { color:#fff; }
   /* "Delete your data": bold red everywhere it is linked */
   a.danger { color:var(--red); font-weight:700; }
-  .btn.danger { border-color:var(--red); }
+  .btn.danger { color:var(--red); font-weight:700; border-color:var(--red); }
   .btn.danger:hover { background:var(--red-soft); border-color:var(--red); }
   footer a.danger { color:#FF8A80; }
   footer a.danger:hover { color:#FFB4AB; }
