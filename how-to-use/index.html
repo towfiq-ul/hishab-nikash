@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
   .gtoc { position:sticky; top:72px; z-index:50; background:rgba(248,246,241,.92); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
@@ -60,7 +60,8 @@
   .gcta h2 { color:#fff; }
   .gcta .lede { color:var(--onyx-muted); }
   .gcta .lede a { color:var(--growth); }
-  .gcta .soon { margin-top:24px; background:rgba(255,255,255,.06); }
+  .gcta .play-get { margin-top:24px; }
+  .gcta .play-get small { color:var(--onyx-muted); } .gcta .play-get small a { color:var(--growth); }
   .gcta .mark { width:150px; height:150px; border-radius:34px; }
   @media (max-width:700px) { .gcta { grid-template-columns:1fr; text-align:center; padding:40px 24px; } .gcta .mark { margin:0 auto; order:-1; width:110px; height:110px; border-radius:26px; } }
   /* Lightbox */
@@ -91,6 +92,7 @@
       <a href="../#screens">Screens</a>
       <a href="./" aria-current="page">How to use</a>
       <a href="../#faq">FAQ</a>
+      <a class="btn btn-ghost" href="../beta-user/">Become Beta User</a>
       <a class="btn btn-main" href="../#download">Get the app</a>
     </nav>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
@@ -144,7 +146,7 @@
         <p class="lede">An account is any place you keep money. A <strong>Cash</strong> account at ৳0.00 is made for you.</p>
         <ol class="gsteps">
           <li>On first run, Home asks for <strong>one money source</strong>: pick its type, give it a name and type how much is in it today.</li>
-          <li>Add the rest from <strong>More › Accounts › Add account</strong>. Types: Cash, Bank, Mobile wallet (bKash, Nagad), Savings / DPS, Foreign currency and Investment.</li>
+          <li>Add the rest from <strong>More › Accounts › Add account</strong>. Types: Cash, Bank, Mobile wallet (MFS), Savings / DPS, Foreign currency and Investment.</li>
           <li>For dollars, choose <strong>$ US dollar</strong>. The form shows what it's worth in taka at your rate.</li>
           <li>Closed an account? <strong>Archive</strong> it; its history stays.</li>
         </ol>
@@ -206,7 +208,7 @@
         <p class="lede">Now and then, make the app match real life. It's how you find the money you forgot to write down.</p>
         <ol class="gsteps">
           <li><strong>More › Count cash</strong>: type how many of each note and coin you have, ৳1000 down to ৳1. The total becomes your cash balance.</li>
-          <li><strong>More › Balance check</strong>: type what each account really shows (your bank app, bKash, passbook) next to what the app expects.</li>
+          <li><strong>More › Balance check</strong>: type what each account really shows (your bank app, MFS app, passbook) next to what the app expects.</li>
           <li>Any gap is saved as an <strong>unexplained difference</strong>. Your balance is right again, and you can turn the gap into a real entry once you remember what it was.</li>
         </ol>
       </div>
@@ -258,12 +260,13 @@
 
     <div class="gcta rv">
       <div>
-        <h2>Coming soon to Google Play</h2>
+        <h2>Get it on Google Play</h2>
         <p class="lede">Questions or ideas? <a href="mailto:towfiq106@gmail.com?subject=Hishab%20Nikash">Email the developer</a>.</p>
-        <span class="soon" role="img" aria-label="Coming soon on Google Play">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.2v17.6c0 .4.4.6.7.4L19 12.6c.4-.2.4-.8 0-1L4.7 2.8c-.3-.2-.7 0-.7.4z" fill="#34D399"/><path d="M4 3.2 13.6 12 4 20.8z" fill="#12A16A"/><path d="M19 11.6 15.8 9.8 13.6 12l2.2 2.2 3.2-1.8c.4-.2.4-.6 0-.8z" fill="#D4AF37"/></svg>
-          <span><small>Coming soon on</small><b>Google Play</b></span>
-        </span>
+        <div class="play-get">
+          <a href="https://play.google.com/store/apps/details?id=com.advancedinventorybd.hishabnikash" target="_blank" rel="noopener"><img class="qr" src="../assets/play-qr.svg" alt="QR code for Hishab Nikash on Google Play" width="132" height="132"></a>
+          <div><a class="play" href="https://play.google.com/store/apps/details?id=com.advancedinventorybd.hishabnikash" target="_blank" rel="noopener"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
+            <small>Scan with your phone's camera. Until launch, the Play page opens only for <a href="../beta-user/">beta users</a>.</small></div>
+        </div>
       </div>
       <img class="mark" src="../assets/logo.svg" alt="" width="150" height="150" loading="lazy">
     </div>
@@ -280,15 +283,15 @@
     <div class="foot">
       <div>
         <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="38" height="38">Hishab Nikash</a>
-        <p>Every taka, in balance. A private, offline-first ledger for Android.</p>
+        <p>All your money, in balance. Private ledger · works offline · backed up to your Drive.</p>
       </div>
       <div>
         <h4>The app</h4>
-        <ul><li><a href="../#features">Features</a></li><li><a href="../#demo">Try quick text</a></li><li><a href="../#screens">Screens</a></li><li><a href="../how-to-use/">How to use</a></li></ul>
+        <ul><li><a href="../#features">Features</a></li><li><a href="../#demo">Try quick text</a></li><li><a href="../#screens">Screens</a></li><li><a href="../how-to-use/">How to use</a></li><li><a href="../beta-user/">Become a beta user</a></li></ul>
       </div>
       <div>
         <h4>Help &amp; legal</h4>
-        <ul><li><a href="../#faq">FAQ</a></li><li><a href="../privacy-policy/">Privacy policy</a></li><li><a href="../delete-data/">Delete your data</a></li><li><a href="mailto:towfiq106@gmail.com">Contact</a></li></ul>
+        <ul><li><a href="../#faq">FAQ</a></li><li><a href="../privacy-policy/">Privacy policy</a></li><li><a class="danger" href="../delete-data/">Delete your data</a></li><li><a href="mailto:towfiq106@gmail.com">Contact</a></li></ul>
       </div>
     </div>
     <div class="foot-base"><span>Hishab Nikash · Android app</span><span>Google Play and Google Drive are trademarks of Google LLC.</span></div>

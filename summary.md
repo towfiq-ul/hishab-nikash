@@ -33,7 +33,7 @@ Also: `sitemap.xml`, `.nojekyll`, `README.md` (maintenance notes).
 
 ## Design
 
-- **Type:** Fraunces (serif, with italic emerald accents) for headings; Inter (the app's font) for text and numbers.
+- **Type:** the app's fonts: Lora for headings, Inter for text and money figures.
 - **Colour:** the app's "Emerald & Onyx" palette on warm ivory `#F8F6F1`; onyx `#0F1A17` for buttons, dark bands and the footer; emerald
   `#0B7A52` for accents; gold `#B8912F` hairlines. White cards with hairline borders and soft shadows; no glass blur or colour blobs.
 - **Usability:** full-screen mobile menu, screenshot strip with dots and arrows that grey out at the ends, step chips on the guide that

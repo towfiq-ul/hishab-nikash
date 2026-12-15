@@ -1,12 +1,13 @@
 # Hishab Nikash – public pages
 
-Static pages for the **Hishab Nikash** Android app (package `com.advancedinventorybd.hishabnikash`, coming soon to Google Play),
+Static pages for the **Hishab Nikash** Android app (package `com.advancedinventorybd.hishabnikash`, in closed testing on Google Play),
 served by GitHub Pages from the `master` branch root: https://towfiq-ul.github.io/hishab-nikash/
 
 | Page | File | URL |
 | --- | --- | --- |
 | Home, with a live "Quick text" demo | `index.html` | https://towfiq-ul.github.io/hishab-nikash/ |
 | How to use (step-by-step guide with app screenshots) | `how-to-use/index.html` | https://towfiq-ul.github.io/hishab-nikash/how-to-use/ |
+| Become a beta user (join the Google Play closed test) | `beta-user/index.html` | https://towfiq-ul.github.io/hishab-nikash/beta-user/ |
 | Privacy policy | `privacy-policy/index.html` | https://towfiq-ul.github.io/hishab-nikash/privacy-policy/ |
 | Delete your data (Play Data safety "Delete data URL") | `delete-data/index.html` | https://towfiq-ul.github.io/hishab-nikash/delete-data/ |
 
@@ -18,10 +19,12 @@ Same layout as the Investment app's site, in this app's own brand:
 
 - **Colours:** palette 09 "Emerald & Onyx" from the app (`ui/theme/Color.kt`), warmed for print-like calm: ivory `#F8F6F1` background, white cards with hairline borders and soft shadows,
   ink `#14201C`, onyx `#0F1A17` for buttons, dark bands and the footer, emerald `#0B7A52` for accents and links, gold `#B8912F` hairlines.
-- **Type:** Fraunces (serif, with italic accents) for headings and Inter for text and numbers, from Google Fonts.
+- **Type:** the app's fonts (`ui/theme/Type.kt`): Lora for headings (italic emerald accents), Inter for text and money figures (tabular digits), from Google Fonts.
 - **Shared styles and script:** `assets/site.css` and `assets/site.js` (menu, current-section highlight, reveal on scroll); each page keeps its own styles in its own `<style>` block.
 - **Logo:** `assets/logo.svg` is the app icon (`design/logo/hisab-app-icon.svg` in the app repo). `assets/og-image.png` is the
   1200×630 link preview.
+- **Google Play:** `assets/play-qr.svg` is a QR code (level M, onyx on white) for the store page
+  `https://play.google.com/store/apps/details?id=com.advancedinventorybd.hishabnikash`; `assets/google-play-badge.png` is Google's official badge.
 
 ## Quick text demo
 
@@ -54,5 +57,5 @@ python3 -m http.server 8090   # then open http://127.0.0.1:8090/
 
 Plain HTML, no build step. Push to `master`, and turn on GitHub Pages (Settings › Pages › Deploy from branch `master`, `/ (root)`).
 
-When the app is live on Google Play: replace the "Coming soon" badges (home hero tag, `#download`, how-to-use) with the Play badge and
-link, update the FAQ "When can I download it?", and update the `<lastmod>` dates in `sitemap.xml`.
+When the app is live on Google Play: change the home hero tag ("Now in testing") and the "Until launch, the Play page opens only
+for beta users" lines under the QR codes (home `#download`, how-to-use), update the FAQ "When can I download it?", and update the `<lastmod>` dates in `sitemap.xml`.
