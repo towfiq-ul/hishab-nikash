@@ -22,6 +22,10 @@
   body { margin:0; padding-top:72px; color:var(--ink); background:var(--paper); font:17px/1.65 var(--f-body);
          -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
   img { max-width:100%; display:block; }
+  /* nothing may push the page sideways on phones (turning orbit rings, floating cards, zoomed screens);
+     clip, unlike hidden, keeps position:sticky working */
+  main { overflow-x:clip; }
+  @supports not (overflow:clip) { body { overflow-x:hidden; } }
   a { color:var(--emerald-2); text-underline-offset:3px; text-decoration-thickness:1px; }
   h1, h2, h3 { margin:0; color:var(--ink); }
   h1, h2 { font-family:var(--f-display); font-weight:500; letter-spacing:-.012em; line-height:1.12; text-wrap:balance; }
@@ -99,7 +103,9 @@
     .topbar nav { display:none; position:fixed; top:72px; left:0; right:0; bottom:0; flex-direction:column; align-items:stretch; gap:0;
                   padding:12px 24px 32px; background:var(--paper); overflow-y:auto; }
     .topbar.open nav { display:flex; }
-    .topbar.open { background:var(--paper); border-bottom-color:var(--line); }
+    /* a backdrop-filter would make the bar the containing block of the fixed menu panel (squashing it to 0 height) */
+    .topbar.open { background:var(--paper); border-bottom-color:var(--line); -webkit-backdrop-filter:none; backdrop-filter:none; }
+    .topbar.open nav { height:calc(100dvh - 72px); }
     .topbar nav a:not(.btn) { padding:18px 4px; font:500 1.5rem/1.2 var(--f-display); color:var(--ink); border-radius:0; border-bottom:1px solid var(--line); }
     .topbar nav a:not(.btn):hover, .topbar nav a[aria-current] { background:transparent; color:var(--emerald); }
     .topbar nav .btn { margin:24px 0 0; min-height:56px; font-size:1rem; }
@@ -135,7 +141,8 @@
   }
 
   /* ---------- Subpages ---------- */
-  .page-head { padding:72px 0 48px; }
+  .page-head { padding-top:72px; padding-bottom:48px; }
+  @media (max-width:600px) { .page-head { padding-top:40px; padding-bottom:36px; } section { padding:80px 0; } }
   .page-head h1 { font-size:clamp(2.4rem,5.2vw,3.8rem); }
   .page-head .lede { margin-top:18px; }
   .page-head .meta { color:var(--muted); font-size:.94rem; margin-top:22px; display:flex; flex-wrap:wrap; gap:8px 22px; }
@@ -164,6 +171,7 @@
   .prose ul, .prose ol { padding-left:22px; margin:16px 0; display:grid; gap:10px; }
   .prose li::marker { color:var(--gold); }
   .prose strong, .prose b { color:var(--ink); }
+  .prose a { overflow-wrap:anywhere; }
   .prose code { font:.86em ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--paper-2); border:1px solid var(--line);
                 padding:1px 6px; border-radius:6px; color:var(--ink); overflow-wrap:anywhere; }
   .callout { padding:24px 26px; margin:0 0 40px; border:1px solid var(--line); border-left:3px solid var(--emerald);
@@ -176,6 +184,18 @@
   .tscroll tr + tr td { border-top:1px solid var(--line); }
   .tscroll td { color:var(--body); }
   .tscroll td:first-child { color:var(--ink); font-weight:500; }
+  @media (max-width:600px) {
+    .tscroll table.stack { min-width:0; }
+    .tscroll table.stack thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+    .tscroll table.stack, .tscroll table.stack tbody, .tscroll table.stack tr, .tscroll table.stack td { display:block; }
+    .tscroll table.stack tr { padding:16px 18px; }
+    .tscroll table.stack tr + tr { border-top:1px solid var(--line); }
+    .tscroll table.stack tr + tr td { border-top:0; }
+    .tscroll table.stack td { padding:0; }
+    .tscroll table.stack td + td { margin-top:10px; }
+    .tscroll table.stack td[data-label]:not(:first-child)::before { content:attr(data-label); display:block; margin-bottom:2px; color:var(--muted);
+                                                                     font:600 .68rem var(--f-body); letter-spacing:.12em; text-transform:uppercase; }
+  }
   .dsteps { list-style:none; padding:0 !important; counter-reset:d; gap:0 !important; grid-template-columns:minmax(0,1fr); }
   .dsteps li { min-width:0; counter-increment:d; position:relative; padding:4px 0 28px 64px; }
   .dsteps li:not(:last-child)::after { content:""; position:absolute; left:19px; top:46px; bottom:6px; width:1px; background:var(--line-2); }

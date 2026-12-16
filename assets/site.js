@@ -14,7 +14,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && bar.classList.contains('open')) { setOpen(false); btn.focus(); }
     });
-    window.matchMedia('(min-width: 921px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
+    window.matchMedia('(min-width: 1101px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
   }
 
   // Menu links to sections on this page, and the "On this page" list, follow the scroll position
@@ -35,6 +35,16 @@
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
   spyOn([].slice.call(document.querySelectorAll('.toc a')), 'true');
+
+  // Tables: copy each column heading onto its cells, so phones can show the rows as labelled cards
+  document.querySelectorAll('.tscroll table').forEach(function (t) {
+    var heads = [].slice.call(t.querySelectorAll('thead th')).map(function (th) { return th.textContent.trim(); });
+    if (!heads.length) return;
+    t.querySelectorAll('tbody tr').forEach(function (tr) {
+      [].slice.call(tr.children).forEach(function (td, i) { if (heads[i]) td.setAttribute('data-label', heads[i]); });
+    });
+    t.classList.add('stack');
+  });
 
   // Reveal on scroll
   var els = document.querySelectorAll('.rv');
